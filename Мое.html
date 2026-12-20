@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КОНВЕЙЕР АЛИСА — облегчённый</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  :root {
+    --bg: #03050a;
+    --panel: rgba(10, 15, 30, 0.75);
+    --card: rgba(20, 30, 50, 0.8);
+    --border: rgba(100, 150, 255, 0.15);
+    --border-hi: rgba(100, 150, 255, 0.3);
+    --text: #e2e8f0;
+    --muted: #8b9bb4;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --orange: #f59e0b;
+    --purple: #a855f7;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px 20px 90px 20px;
+    background-image: radial-gradient(circle at 50% 50%, rgba(70, 100, 255, 0.05) 0%, transparent 60%);
+  }
+  .container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .main-header {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #60a5fa, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 8px 0;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-title::before {
+    content: '';
+    width: 4px; height: 16px;
+    background: var(--blue);
+    border-radius: 2px;
+    box-shadow: 0 0 12px var(--blue);
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  textarea { resize: vertical; font-family: 'Courier New', monospace; line-height: 1.5; }
+  textarea:focus, input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+  textarea::placeholder, input::placeholder { color: #475569; }
+  .form-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #2563eb; }
+  .btn-green { background: var(--green); color: #000; font-weight: 700; }
+  .btn-green:hover:not(:disabled) { background: #059669; color: #fff; }
+  .btn-orange { background: var(--orange); color: #000; font-weight: 700; }
+  .btn-orange:hover:not(:disabled) { background: #d97706; color: #fff; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover:not(:disabled) { background: #9333ea; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .btn-outline:hover:not(:disabled) { background: rgba(255,255,255,0.05); color: #fff; }
+  .btn-block { width: 100%; }
+  .buttons-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .link-row { display: flex; gap: 8px; align-items: stretch; }
+  .link-row input[type="text"] { flex: 1; }
+  .link-row button { white-space: nowrap; }
+  .batch-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .batch-counter { font-size: 15px; font-weight: 600; color: var(--green); font-family: monospace; }
+  .batch-current {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .batch-current::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+  .batch-current .name { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .batch-current .phone { font-family: 'Courier New', monospace; font-size: 14px; color: var(--blue); line-height: 1.6; }
+  .badge-messenger {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    margin: 4px 0 8px 0;
+  }
+  .email-selector { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .email-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--orange);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .email-radio-label:hover { background: rgba(245, 158, 11, 0.1); }
+  .email-radio-label input[type="radio"] { accent-color: var(--orange); width: 16px; height: 16px; cursor: pointer; }
+
+  .placeholders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .placeholders-table th,
+  .placeholders-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .placeholders-table th {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .placeholders-table td:first-child {
+    font-family: 'Courier New', monospace;
+    color: var(--orange);
+    white-space: nowrap;
+    width: 160px;
+  }
+  .placeholders-table td:last-child { color: var(--muted); }
+  .placeholders-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .placeholders-hint code {
+    background: rgba(0, 200, 255, 0.08);
+    color: var(--blue);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+  }
+
+  .preview-frame {
+    width: 100%;
+    height: 420px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    margin-top: 8px;
+  }
+  #code {
+    min-height: 160px;
+    font-size: 12px;
+    white-space: pre-wrap;
+  }
+  #status {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+    margin-top: 14px;
+  }
+  #status.ok { display: block; background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
+  #status.err { display: block; background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+  /* Панель запуска */
+  .launch-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 100;
+    padding: 12px 20px;
+    background: rgba(5, 8, 16, 0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+  }
+  .launch-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  #go {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00c8ff, #9600ff);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #go:hover:not(:disabled) { transform: scale(1.01); }
+  #go:disabled { opacity: 0.4; cursor: not-allowed; }
+  #resetQueue { padding: 16px 20px; }
+  #launch-status {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Courier New', monospace;
+    min-width: 160px;
+    text-align: right;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="main-header">КОНВЕЙЕР АЛИСА</div>
+
+  <div class="panel">
+
+    <!-- База -->
+    <div class="form-label">Исходные данные (база)</div>
+    <textarea id="input" style="height:130px;" placeholder="Тимофеева Людмила Николаевна 09.08.1946 15235979&#10;├ L-timofeeva1946@yandex.ru&#10;└ +79108620769&#10;&#10;Темин Владимир Израилевич 16.04.1949 15116842&#10;├ Temin49@mail.ru&#10;└ +79164571903"></textarea>
+
+    <div class="buttons-row">
+      <button class="btn-primary" style="flex:1; padding:13px;" onclick="parseBatch()">📋 Разобрать и сохранить</button>
+    </div>
+
+    <div id="batch-nav-panel" style="display:none; margin-top:18px;">
+      <div class="batch-nav">
+        <button class="btn-outline" id="btn-prev" onclick="prevBatchItem()" disabled>← Назад</button>
+        <div class="batch-counter" id="batch-counter">0 из 0</div>
+        <button class="btn-outline" id="btn-next" onclick="nextBatchItem()" disabled>Вперёд →</button>
+      </div>
+
+      <div class="batch-current">
+        <div class="name" id="batch-name-text">—</div>
+        <div id="batch-messenger-container"></div>
+        <div class="phone" id="batch-phone">—</div>
+        <div class="email-selector" id="batch-email-selector" style="display:none;"></div>
+      </div>
+
+      <div class="buttons-row">
+        <button class="btn-orange" style="flex:1;" onclick="copyBatchEmail()">📧 Копировать почту</button>
+        <button class="btn-primary" style="flex:1;" onclick="copyBatchAllEmail()">📄 Копировать всё</button>
+      </div>
+
+      <button class="btn-outline btn-block" style="margin-top:12px;" onclick="closeBatchMode()">✖ Завершить разбор</button>
+    </div>
+
+    <!-- Тема письма -->
+    <div style="margin-top:22px;">
+      <div class="panel-title">Тема письма</div>
+      <input type="text" id="subject" placeholder="Тема письма (можно {ФИО})" value="Подписка на Алису истекает через 3 дня — проверьте автопродление" oninput="renderPreview()">
+      <div class="buttons-row">
+        <button class="btn-primary" onclick="copySubject()">📋 Копировать тему</button>
+        <span class="form-label" style="margin:0; align-self:center;">Метка <code>{ФИО}</code> подставит обращение при копировании</span>
+      </div>
+    </div>
+
+    <!-- Ссылка -->
+    <div style="margin-top:22px;">
+      <div class="panel-title">Ссылка</div>
+      <div class="link-row">
+        <input type="text" id="link" placeholder="https://ваша-ссылка.ru/... (можно без http://)" oninput="renderPreview()">
+        <button type="button" class="btn-primary" onclick="pasteLink()">📋 Вставить</button>
+      </div>
+      <div class="placeholders-hint" style="margin-top:8px;">
+        Ссылка подставляется во все метки <code>{ССЫЛКА}</code> и <code>{LINK}</code>, а также автоматически вшивается во все <code>href="..."</code> шаблона (кроме <code>mailto:</code>, <code>tel:</code>, якорей <code>#</code> и <code>javascript:</code>). Если указать адрес без <code>http(s)://</code> — схема <code>https://</code> добавится автоматически.
+      </div>
+    </div>
+
+    <!-- Плейсхолдеры -->
+    <div style="margin-top:22px;">
+      <div class="panel-title">Доступные плейсхолдеры</div>
+      <table class="placeholders-table">
+        <thead>
+          <tr><th>Метка</th><th>Что подставляет</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>{ФИО}</td><td>Обращение: имя + отчество (например, «Людмила Николаевна»)</td></tr>
+          <tr><td>{ФИО_ПОЛНОЕ}</td><td>Полное ФИО получателя (например, «Тимофеева Людмила Николаевна»)</td></tr>
+          <tr><td>{ДАТА}</td><td>Текущая дата в формате ДД.ММ.ГГГГ</td></tr>
+          <tr><td>{ТЕЛЕФОН}</td><td>Первый телефон получателя из базы</td></tr>
+          <tr><td>{ПОЧТА}</td><td>Первый email получателя из базы</td></tr>
+          <tr><td>{ТЕМА}</td><td>Тема письма из поля «Тема письма»</td></tr>
+          <tr><td>{ССЫЛКА} / {LINK}</td><td>Ссылка из поля «Ссылка» (подставляется и в текст, и в href)</td></tr>
+        </tbody>
+      </table>
+      <div class="placeholders-hint">
+        Плейсхолдеры можно вставлять в HTML-шаблон в любом месте текста или в атрибуты. Например:
+        <code>&lt;p&gt;Здравствуйте, {ФИО}!&lt;/p&gt;</code>
+        — при копировании HTML метка заменится на обращение текущего получателя.
+      </div>
+    </div>
+
+    <!-- Шаблон -->
+    <div style="margin-top:22px;">
+      <div class="panel-title">HTML-шаблон письма</div>
+      <div class="buttons-row">
+        <button class="btn-primary" onclick="document.getElementById('tpl-file').click()">📂 Загрузить HTML</button>
+        <button class="btn-outline" onclick="clearTpl()">✖ Очистить шаблон</button>
+        <span id="tpl-name" class="form-label" style="margin:0; align-self:center;">шаблон не загружен</span>
+      </div>
+      <input type="file" id="tpl-file" accept=".html,.htm,text/html" hidden>
+    </div>
+
+    <!-- Предпросмотр -->
+    <div style="margin-top:18px;">
+      <div class="panel-title">Предпросмотр</div>
+      <iframe class="preview-frame" id="preview"></iframe>
+    </div>
+
+    <!-- Готовый HTML -->
+    <div style="margin-top:18px;">
+      <div class="panel-title">Готовый HTML</div>
+      <textarea id="code" readonly></textarea>
+      <div class="buttons-row">
+        <button class="btn-primary" onclick="copyCode()">📋 Копировать HTML</button>
+      </div>
+    </div>
+
+    <div id="status"></div>
+  </div>
+</div>
+
+<!-- Панель запуска -->
+<div class="launch-bar">
+  <div class="launch-inner">
+    <button id="go" onclick="goNext()">🚀 ЗАПУСК — скопировать HTML</button>
+    <button class="btn-outline" id="resetQueue" onclick="resetQueue()" title="Сбросить очередь">↺ Сброс</button>
+    <span id="launch-status"></span>
+  </div>
+</div>
+
+<script>
+/* ========== Хранилище ========== */
+const STORAGE_KEY = 'alice_records_v1';
+
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveRecords(records) { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+
+/* ========== Парсинг базы ========== */
+function extractData(text) {
+  if (!text) return null;
+  const dateMatch = text.match(/\b(\d{1,2}\.\d{1,2}\.\d{4})\b/);
+  if (!dateMatch) return null;
+  const date = dateMatch[1];
+
+  let fio = '';
+  const lines = text.split('\n');
+  for (let line of lines) {
+    if (line.includes(date)) {
+      fio = line.substring(0, line.indexOf(date)).trim();
+      break;
+    }
+  }
+  fio = fio.replace(/^\d+[\.\)]\s*(Имя:\s*)?/i, '');
+  fio = fio.replace(/^[^\w\sа-яА-ЯёЁ]+/g, '').trim();
+  fio = fio.replace(/[^\w\sа-яА-ЯёЁ\-]/g, ' ').trim();
+  if (!fio) return null;
+
+  let phones = [], emails = [], messengers = [];
+
+  const messengerRegex = /\b(max|telegram|tg|тг|whatsapp|wa|ватсап|вотсап|viber|вайбер|vib)\b/gi;
+  let m;
+  while ((m = messengerRegex.exec(text)) !== null) {
+    const w = m[0].toLowerCase();
+    let name = '';
+    if (w === 'max') name = 'Max';
+    else if (w === 'telegram' || w === 'tg' || w === 'тг') name = 'Telegram';
+    else if (w === 'whatsapp' || w === 'wa' || w === 'ватсап' || w === 'вотсап') name = 'WhatsApp';
+    else if (w === 'viber' || w === 'вайбер' || w === 'vib') name = 'Viber';
+    if (name && !messengers.includes(name)) messengers.push(name);
+  }
+
+  for (let line of lines) {
+    if (line.includes('@')) {
+      const parts = line.split(/[\s,;]+/);
+      for (let p of parts) {
+        if (p.includes('@') && !emails.includes(p)) emails.push(p.trim());
+      }
+    } else {
+      const phoneRegex = /(?:\+7|8)[\s\-\(]*\d{3}[\s\-\)]*\d{3}[\s\-]*\d{2}[\s\-]*\d{2}/g;
+      let mm;
+      while ((mm = phoneRegex.exec(line)) !== null) {
+        let p = mm[0].replace(/[^\d+]/g, '');
+        if (p.startsWith('8')) p = '+7' + p.slice(1);
+        if (!phones.includes(p)) phones.push(p);
+      }
+    }
+  }
+
+  return { fio, date, phones, emails, messengers, raw: text.trim() };
+}
+
+/* ========== Разбор базы ========== */
+let parsedBatch = [];
+let currentBatchIndex = 0;
+
+function parseBatch() {
+  const rawText = document.getElementById('input').value;
+  if (!rawText.trim()) { showStatus('⚠️ Поле пустое.', 'err'); return; }
+
+  const blocks = [];
+  let currentBlock = [];
+  const rawLines = rawText.split('\n');
+
+  for (let i = 0; i < rawLines.length; i++) {
+    let line = rawLines[i].trim();
+    if (!line) {
+      if (currentBlock.length > 0) { blocks.push(currentBlock.join('\n')); currentBlock = []; }
+      continue;
+    }
+    if (/^[=\-_*~]{3,}$/.test(line)) continue;
+    if (i === 0 && !line.match(/\d{1,2}\.\d{1,2}\.\d{4}/) && line.length < 30) continue;
+
+    const isNew = /^(\d+[\.\)]\s*)?(Имя:|ФИО:)/i.test(line) || /^\d+[\.\)]\s/.test(line);
+    if (isNew && currentBlock.length > 0) {
+      const t = currentBlock.join('\n');
+      if (/\d{1,2}\.\d{1,2}\.\d{4}/.test(t)) { blocks.push(t); currentBlock = []; }
+    }
+    currentBlock.push(line);
+  }
+  if (currentBlock.length > 0) blocks.push(currentBlock.join('\n'));
+
+  const parsed = [];
+  for (const b of blocks) {
+    const d = extractData(b);
+    if (d) parsed.push(d);
+  }
+  if (!parsed.length) { showStatus('⚠️ Не удалось найти ни одной записи.', 'err'); return; }
+
+  const withEmail = parsed.filter(p => p.emails && p.emails.length > 0);
+  if (!withEmail.length) { showStatus('⚠️ Не найдено ни одного email.', 'err'); return; }
+
+  parsedBatch = withEmail;
+  currentBatchIndex = 0;
+
+  const records = loadRecords();
+  let added = 0;
+  for (let i = parsedBatch.length - 1; i >= 0; i--) {
+    const it = parsedBatch[i];
+    const exists = records.some(r => r.fio === it.fio && r.date === it.date);
+    if (!exists) {
+      records.unshift({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2, 8) + i,
+        fio: it.fio, date: it.date, phones: it.phones, emails: it.emails,
+        messengers: it.messengers, raw: it.raw
+      });
+      added++;
+    }
+  }
+  saveRecords(records);
+
+  document.getElementById('batch-nav-panel').style.display = 'block';
+  document.getElementById('go').disabled = false;
+  showStatus(`✅ Найдено: ${parsedBatch.length} (новых: ${added}).`, 'ok');
+  updateBatchUI();
+  renderPreview();
+}
+
+function updateBatchUI() {
+  if (!parsedBatch.length) return;
+  const it = parsedBatch[currentBatchIndex];
+  document.getElementById('batch-counter').textContent = `${currentBatchIndex + 1} из ${parsedBatch.length}`;
+  document.getElementById('batch-name-text').textContent = `${it.fio} ${it.date}`;
+
+  const phoneContainer = document.getElementById('batch-phone');
+  phoneContainer.innerHTML = (it.phones && it.phones.length) ? it.phones.map(escapeHtml).join('<br>') : '—';
+
+  const mCont = document.getElementById('batch-messenger-container');
+  mCont.innerHTML = (it.messengers && it.messengers.length)
+    ? `<span class="badge-messenger">💬 ${it.messengers.join(', ')}</span>` : '';
+
+  const emailContainer = document.getElementById('batch-email-selector');
+  emailContainer.style.display = 'flex';
+  if (it.emails && it.emails.length) {
+    emailContainer.innerHTML = it.emails.map((email, index) => `
+      <label class="email-radio-label">
+        <input type="radio" name="email_choice" value="${escapeHtml(email)}" ${index === 0 ? 'checked' : ''} onchange="updateSelectedEmail('${escapeHtml(email)}')">
+        ${escapeHtml(email)}
+      </label>
+    `).join('');
+    it.selectedEmail = it.emails[0];
+  } else {
+    emailContainer.innerHTML = '<span style="color:var(--muted); font-size:14px;">—</span>';
+  }
+
+  document.getElementById('btn-prev').disabled = (currentBatchIndex === 0);
+  document.getElementById('btn-next').disabled = (currentBatchIndex === parsedBatch.length - 1);
+}
+
+function updateSelectedEmail(email) {
+  if (parsedBatch[currentBatchIndex]) parsedBatch[currentBatchIndex].selectedEmail = email;
+}
+
+function prevBatchItem() { if (currentBatchIndex > 0) { currentBatchIndex--; updateBatchUI(); renderPreview(); } }
+function nextBatchItem() { if (currentBatchIndex < parsedBatch.length - 1) { currentBatchIndex++; updateBatchUI(); renderPreview(); } }
+
+async function copyBatchEmail() {
+  if (!parsedBatch.length) return;
+  const it = parsedBatch[currentBatchIndex];
+  const email = it.selectedEmail || (it.emails && it.emails[0]);
+  if (!email) { showStatus('⚠️ У этого контакта нет почты', 'err'); return; }
+  await copyToClipboard(email);
+  showStatus(`✅ Почта скопирована: ${email}`, 'ok');
+}
+
+async function copyBatchAllEmail() {
+  if (!parsedBatch.length) return;
+  const it = parsedBatch[currentBatchIndex];
+  const email = it.selectedEmail || (it.emails && it.emails[0]);
+  let finalRaw = it.raw;
+  if (email && it.emails.length > 1) {
+    finalRaw = finalRaw.replace(it.emails[0], email);
+  }
+  await copyToClipboard(finalRaw);
+  showStatus(`✅ Скопирована вся карточка: ${it.fio}`, 'ok');
+}
+
+function closeBatchMode() {
+  document.getElementById('batch-nav-panel').style.display = 'none';
+  document.getElementById('input').value = '';
+  document.getElementById('status').style.display = 'none';
+  parsedBatch = [];
+  document.getElementById('go').disabled = true;
+  document.getElementById('launch-status').textContent = '';
+}
+
+/* ========== Тема письма ========== */
+function getGreeting(fio) {
+  const parts = (fio || '').split(/\s+/).filter(Boolean);
+  return [parts[1], parts[2]].filter(Boolean).join(' ') || parts[0] || '';
+}
+
+function getSubjectWithGreeting() {
+  let subj = document.getElementById('subject').value || '';
+  const r = parsedBatch[currentBatchIndex];
+  if (r) subj = subj.split('{ФИО}').join(getGreeting(r.fio));
+  return subj;
+}
+
+async function copySubject() {
+  const subj = getSubjectWithGreeting();
+  if (!subj.trim()) { showStatus('⚠️ Тема пустая', 'err'); return; }
+  await copyToClipboard(subj);
+  showStatus(`✅ Тема скопирована: ${subj}`, 'ok');
+}
+
+/* ========== Ссылка ========== */
+function normalizeLink(u) {
+  const s = String(u || '').trim();
+  if (!s) return s;
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(s)) return s;
+  if (/^\/\//.test(s)) return s;
+  return 'https://' + s;
+}
+
+async function pasteLink() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById('link').value = text.trim();
+    renderPreview();
+    showStatus('✅ Ссылка вставлена из буфера обмена', 'ok');
+  } catch (e) {
+    showStatus('⚠️ Не удалось вставить из буфера. Разрешите доступ в браузере или используйте Ctrl+V.', 'err');
+  }
+}
+
+/* ========== Шаблон ========== */
+let tplHtml = '';
+
+document.getElementById('tpl-file').addEventListener('change', function(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    tplHtml = reader.result;
+    document.getElementById('tpl-name').textContent = f.name;
+    document.getElementById('code').value = tplHtml;
+    renderPreview();
+    showStatus('✅ Шаблон загружен: ' + f.name, 'ok');
+  };
+  reader.readAsText(f);
+  e.target.value = '';
+});
+
+function clearTpl() {
+  tplHtml = '';
+  document.getElementById('tpl-name').textContent = 'шаблон не загружен';
+  document.getElementById('code').value = '';
+  renderPreview();
+  showStatus('Шаблон очищен', 'ok');
+}
+
+/* ========== Подстановки ========== */
+function buildLetter() {
+  const r = parsedBatch[currentBatchIndex];
+  if (!r || !tplHtml) return null;
+
+  const greeting = getGreeting(r.fio);
+  const today = new Date();
+  const p = n => String(n).padStart(2, '0');
+  const dateStr = p(today.getDate()) + '.' + p(today.getMonth() + 1) + '.' + today.getFullYear();
+  const subject = getSubjectWithGreeting();
+  const link = normalizeLink(document.getElementById('link').value.trim());
+
+  let html = tplHtml;
+  const repl = {
+    '{ФИО}': greeting,
+    '{ФИО_ПОЛНОЕ}': r.fio || '',
+    '{ДАТА}': dateStr,
+    '{ТЕЛЕФОН}': (r.phones && r.phones[0]) || '',
+    '{ПОЧТА}': (r.emails && r.emails[0]) || '',
+    '{ТЕМА}': subject,
+    '{ССЫЛКА}': link,
+    '{LINK}': link
+  };
+  Object.keys(repl).forEach(k => { html = html.split(k).join(repl[k]); });
+
+  /* Автоматически вшиваем ссылку во все href, кроме mailto:, tel:, #, javascript: */
+  if (link) {
+    html = html.replace(/href\s*=\s*(["'])(.*?)\1/gi, function(m, q, url) {
+      const u = url.trim();
+      if (!u || /^(mailto:|tel:|#|javascript:)/i.test(u)) return m;
+      return 'href=' + q + link + q;
+    });
+  }
+
+  return { html, recipient: r, subject };
+}
+
+/* ========== Предпросмотр ========== */
+function renderPreview() {
+  const frame = document.getElementById('preview');
+  const letter = buildLetter();
+  if (!letter) {
+    frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:Arial;color:#888;padding:20px">Загрузите базу и HTML-шаблон — предпросмотр появится здесь</body></html>';
+    return;
+  }
+  frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0">' + letter.html + '</body></html>';
+  document.getElementById('code').value = letter.html;
+}
+
+/* ========== Копирование ========== */
+async function copyToClipboard(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  }
+}
+
+async function copyHtml(html) {
+  try {
+    if (navigator.clipboard && typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([html], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+      return true;
+    }
+  } catch (e) {}
+  await copyToClipboard(html);
+  return true;
+}
+
+async function copyCode() {
+  const val = document.getElementById('code').value;
+  if (!val.trim()) { showStatus('⚠️ Пусто — загрузите шаблон', 'err'); return; }
+  await copyHtml(val);
+  showStatus('✅ HTML-письмо скопировано', 'ok');
+}
+
+/* ========== ЗАПУСК ========== */
+async function goNext() {
+  if (!parsedBatch.length) { showStatus('⚠️ Сначала разберите базу', 'err'); return; }
+  if (currentBatchIndex >= parsedBatch.length) {
+    showStatus('⚠️ База исчерпана — нажмите «Сброс»', 'err');
+    document.getElementById('go').disabled = true;
+    document.getElementById('launch-status').textContent = 'база исчерпана';
+    return;
+  }
+  const letter = buildLetter();
+  if (!letter) { showStatus('⚠️ Загрузите HTML-шаблон', 'err'); return; }
+
+  const ok = await copyHtml(letter.html);
+  if (!ok) { showStatus('⚠️ Ошибка копирования', 'err'); return; }
+
+  // Очищаем поле ссылки после копирования HTML
+  document.getElementById('link').value = '';
+
+  const fio = letter.recipient.fio;
+  const now = new Date();
+  const p = n => String(n).padStart(2, '0');
+  const timeStr = p(now.getHours()) + ':' + p(now.getMinutes()) + ':' + p(now.getSeconds());
+
+  showStatus(`✅ HTML скопирован · ${fio} · ${timeStr}`, 'ok');
+  document.getElementById('launch-status').textContent = 'скопировано: ' + fio.split(' ')[0];
+
+  currentBatchIndex++;
+
+  if (currentBatchIndex >= parsedBatch.length) {
+    updateBatchUI();
+    renderPreview();
+    document.getElementById('go').disabled = true;
+    document.getElementById('launch-status').textContent = 'база исчерпана';
+    showStatus('✅ Все получатели обработаны — база исчерпана', 'ok');
+    return;
+  }
+
+  updateBatchUI();
+  renderPreview();
+}
+
+function resetQueue() {
+  if (!parsedBatch.length) { showStatus('⚠️ База пуста', 'err'); return; }
+  currentBatchIndex = 0;
+  document.getElementById('go').disabled = false;
+  document.getElementById('launch-status').textContent = '';
+  updateBatchUI();
+  renderPreview();
+  showStatus('↺ Очередь сброшена — можно начинать заново', 'ok');
+}
+
+/* ========== Вспомогательные ========== */
+function showStatus(msg, type = 'ok') {
+  const el = document.getElementById('status');
+  el.className = type;
+  el.textContent = msg;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ========== Инициализация ========== */
+renderPreview();
+document.getElementById('go').disabled = true;
+</script>
+</body>
+</html>
+```[cite: 1]
