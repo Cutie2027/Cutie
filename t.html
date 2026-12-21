@@ -7,18 +7,18 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   :root {
-    --bg: #03050a;
-    --panel: rgba(10, 15, 30, 0.78);
-    --card: rgba(20, 30, 50, 0.85);
-    --border: rgba(100, 150, 255, 0.16);
-    --border-hi: rgba(100, 150, 255, 0.35);
-    --text: #e2e8f0;
-    --muted: #8b9bb4;
+    --bg: #050208;
+    --panel: rgba(18, 9, 28, 0.82);
+    --card: rgba(34, 16, 48, 0.88);
+    --border: rgba(236, 72, 153, 0.22);
+    --border-hi: rgba(168, 85, 247, 0.45);
+    --text: #f5e9f3;
+    --muted: #b794b2;
     --green: #10b981;
-    --blue: #3b82f6;
-    --orange: #f59e0b;
+    --blue: #c084fc;
+    --orange: #fb7185;
     --purple: #a855f7;
-    --red: #ef4444;
+    --red: #e11d48;
     --pink: #ec4899;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,9 @@
     color: var(--text);
     min-height: 100vh;
     padding: 20px 20px 100px 20px;
-    background-image: radial-gradient(circle at 50% 0%, rgba(70, 100, 255, 0.08) 0%, transparent 55%);
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(236, 72, 153, 0.16) 0%, transparent 50%),
+      radial-gradient(circle at 80% 5%, rgba(168, 85, 247, 0.16) 0%, transparent 50%);
   }
   .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
   .main-header {
@@ -37,7 +39,7 @@
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
-    background: linear-gradient(90deg, #60a5fa, #a855f7, #ec4899);
+    background: linear-gradient(90deg, #ff4d8d, #e11d48, #a855f7, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     padding: 6px 0;
@@ -45,7 +47,7 @@
   .panel {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 22px;
     padding: 22px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   }
@@ -67,9 +69,9 @@
   .panel-title-left::before {
     content: '';
     width: 4px; height: 18px;
-    background: var(--blue);
-    border-radius: 2px;
-    box-shadow: 0 0 12px var(--blue);
+    background: linear-gradient(180deg, #ff4d8d, #9333ea);
+    border-radius: 4px;
+    box-shadow: 0 0 12px var(--pink);
   }
   .badge {
     font-size: 11px;
@@ -77,11 +79,10 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: rgba(236, 72, 153, 0.18);
-    color: #f9a8d4;
-    border: 1px solid rgba(236, 72, 153, 0.35);
+    color: #fbcfe8;
+    border: 1px solid rgba(236, 72, 153, 0.38);
   }
 
-  /* Сетка из 3 окон */
   .three-windows {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -94,7 +95,7 @@
   .win-card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 22px;
     padding: 18px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   }
@@ -103,25 +104,28 @@
     width: 100%;
     background: rgba(0, 0, 0, 0.45);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 12px;
     padding: 10px 12px;
     color: #fff;
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     outline: none;
-    transition: border 0.2s;
+    transition: border 0.2s, box-shadow 0.2s;
   }
   textarea { resize: vertical; line-height: 1.45; }
   textarea.mono { font-family: 'Courier New', monospace; }
-  textarea:focus, input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
-  textarea::placeholder, input::placeholder { color: #475569; }
+  textarea:focus, input:focus, select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.22);
+  }
+  textarea::placeholder, input::placeholder { color: #7a5c78; }
   .form-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; gap: 8px; }
   .field { margin-bottom: 12px; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   button {
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     padding: 10px 14px;
     font-size: 13px;
     font-weight: 600;
@@ -130,18 +134,18 @@
     font-family: 'Inter', sans-serif;
   }
   button:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
-  .btn-primary { background: var(--blue); color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: #2563eb; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+  .btn-primary { background: linear-gradient(135deg, #db2777, #9333ea); color: #fff; }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
   .btn-green { background: var(--green); color: #000; font-weight: 700; }
   .btn-green:hover:not(:disabled) { background: #059669; color: #fff; }
-  .btn-orange { background: var(--orange); color: #000; font-weight: 700; }
-  .btn-orange:hover:not(:disabled) { background: #d97706; color: #fff; }
-  .btn-purple { background: var(--purple); color: #fff; }
-  .btn-purple:hover:not(:disabled) { background: #9333ea; }
-  .btn-danger { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+  .btn-orange { background: linear-gradient(135deg, #f43f5e, #ec4899); color: #fff; font-weight: 700; }
+  .btn-orange:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-purple { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; }
+  .btn-purple:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-danger { background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(244, 63, 94, 0.45); color: #fecdd3; }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
-  .btn-outline:hover:not(:disabled) { background: rgba(255,255,255,0.06); color: #fff; }
+  .btn-outline:hover:not(:disabled) { background: rgba(236, 72, 153, 0.12); color: #fff; }
   .buttons-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
   .btn-thick {
@@ -153,6 +157,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    border-radius: 16px;
   }
   .link-row { display: flex; gap: 8px; align-items: stretch; }
   .link-row input[type="text"] { flex: 1; }
@@ -164,14 +169,14 @@
     margin-bottom: 12px;
     background: rgba(0,0,0,0.35);
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 14px;
     border: 1px solid var(--border);
   }
-  .batch-counter { font-size: 14px; font-weight: 700; color: var(--green); font-family: monospace; }
+  .batch-counter { font-size: 14px; font-weight: 700; color: #f9a8d4; font-family: monospace; }
   .batch-current {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 18px;
     padding: 16px;
     margin-bottom: 12px;
     position: relative;
@@ -182,61 +187,60 @@
     content: '';
     position: absolute;
     top: 0; left: 0;
-    width: 4px; height: 100%;
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
+    width: 5px; height: 100%;
+    background: linear-gradient(180deg, #ff4d8d, #9333ea);
+    box-shadow: 0 0 12px var(--pink);
   }
   .batch-current .name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
   .badge-messenger {
     display: inline-flex;
     align-items: center;
     padding: 2px 9px;
-    border-radius: 6px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--green);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    background: rgba(236, 72, 153, 0.18);
+    color: #fbcfe8;
+    border: 1px solid rgba(236, 72, 153, 0.35);
     margin: 4px 0;
   }
-  .batch-current .phone { font-family: 'Courier New', monospace; font-size: 13px; color: var(--blue); line-height: 1.45; }
+  .batch-current .phone { font-family: 'Courier New', monospace; font-size: 13px; color: #e879f9; line-height: 1.45; }
   .email-selector { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
   .email-radio-label {
     display: flex; align-items: center; gap: 8px;
-    font-family: 'Courier New', monospace; font-size: 13px; color: var(--orange);
-    cursor: pointer; padding: 2px 6px; border-radius: 6px;
+    font-family: 'Courier New', monospace; font-size: 13px; color: #fda4af;
+    cursor: pointer; padding: 2px 6px; border-radius: 8px;
   }
-  .email-radio-label:hover { background: rgba(245, 158, 11, 0.1); }
+  .email-radio-label:hover { background: rgba(244, 63, 94, 0.14); }
 
-  /* Темы и цвета */
   .themes-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
   .color-item input[type="color"] {
     width: 100%; height: 36px; border: 1px solid var(--border);
-    border-radius: 8px; background: #0d1322; cursor: pointer;
+    border-radius: 12px; background: #1a0b24; cursor: pointer;
   }
   .toggles-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .toggle-btn {
-    padding: 6px 10px; border-radius: 999px; font-size: 12px;
+    padding: 6px 11px; border-radius: 999px; font-size: 12px;
     border: 1px solid var(--border); background: rgba(0,0,0,0.4); color: var(--muted);
   }
   .toggle-btn.active {
-    background: rgba(236, 72, 153, 0.2); border-color: var(--pink); color: #fff;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.28), rgba(168, 85, 247, 0.28));
+    border-color: var(--pink); color: #fff;
   }
 
-  /* Буллиты */
   .bullets-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
   .bullet-item { display: flex; gap: 6px; align-items: center; }
   .bullet-item input { flex: 1; }
 
   .vars-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
   .var-chip {
-    font-size: 11px; background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd;
-    padding: 3px 7px; border-radius: 6px; cursor: pointer;
+    font-size: 11px; background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(236, 72, 153, 0.35); color: #f5d0fe;
+    padding: 3px 8px; border-radius: 999px; cursor: pointer;
   }
-  .var-chip:hover { background: rgba(59, 130, 246, 0.25); }
+  .var-chip:hover { background: rgba(236, 72, 153, 0.28); }
 
   .pool-box {
     margin-top: 12px;
@@ -251,10 +255,10 @@
 
   .preview-frame {
     width: 100%;
-    height: 410px;
+    height: 440px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    background: #0f172a;
+    border-radius: 22px;
+    background: #14071d;
     margin-top: 8px;
   }
   .code-view {
@@ -262,35 +266,35 @@
     min-height: 150px;
     font-size: 11px;
     font-family: 'Courier New', monospace;
-    background: #060912;
-    color: #a5f3fc;
+    background: #0d0514;
+    color: #fbcfe8;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 14px;
     padding: 10px;
     margin-top: 10px;
     display: none;
   }
 
   #status {
-    padding: 11px 15px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    padding: 11px 15px; border-radius: 14px; font-size: 13px; font-weight: 500;
     display: none; margin-top: 12px;
   }
   #status.ok { display: block; background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
-  #status.err { display: block; background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+  #status.err { display: block; background: rgba(225, 29, 72, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
 
-  /* Нижняя панель запуска */
   .launch-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
-    padding: 12px 20px; background: rgba(5, 8, 16, 0.94);
+    padding: 12px 20px; background: rgba(12, 5, 20, 0.94);
     backdrop-filter: blur(18px); border-top: 1px solid var(--border);
   }
   .launch-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
   #go {
-    flex: 1; padding: 15px; border: none; border-radius: 12px;
-    background: linear-gradient(135deg, #00c8ff, #9600ff);
+    flex: 1; padding: 15px; border: none; border-radius: 16px;
+    background: linear-gradient(135deg, #ff2e7e, #e11d48, #9333ea);
     color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 1px;
+    box-shadow: 0 8px 28px rgba(236, 72, 153, 0.35);
   }
-  #go:hover:not(:disabled) { transform: scale(1.005); }
+  #go:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.07); }
   #launch-status { font-size: 12px; color: var(--muted); font-family: monospace; min-width: 150px; text-align: right; }
 </style>
 </head>
@@ -299,7 +303,6 @@
 <div class="container">
   <div class="main-header">КОНВЕЙЕР АЛИСА — БАЗА И КОНСТРУКТОР ОТКРЫТОК</div>
 
-  <!-- ВЕРХНИЙ БЛОК: БАЗА И ССЫЛКА -->
   <div class="panel">
     <div class="panel-title">
       <div class="panel-title-left">База контактов и управление очередью</div>
@@ -353,10 +356,8 @@
     <div id="status"></div>
   </div>
 
-  <!-- НИЖНИЙ БЛОК: 3 ОКНА -->
   <div class="three-windows">
 
-    <!-- ОКНО 1: РЕДАКТОР ТЕКСТА И СОДЕРЖАНИЯ -->
     <div class="win-card">
       <div class="panel-title">
         <div class="panel-title-left">1. Текст открытки</div>
@@ -413,7 +414,6 @@
       </div>
     </div>
 
-    <!-- ОКНО 2: ОФОРМЛЕНИЕ, ТЕМЫ И ПУЛЫ 30/30 -->
     <div class="win-card">
       <div class="panel-title">
         <div class="panel-title-left">2. Темы и пулы 30/30</div>
@@ -421,13 +421,13 @@
       </div>
 
       <div class="field">
-        <label class="form-label"><span>Готовые темы (1 200 узоров рамок)</span></label>
+        <label class="form-label"><span>Оттенки: розовый → красный → фиолетовый</span></label>
         <div class="themes-bar">
           <button type="button" class="btn-outline btn-sm" onclick="applyTheme('pink')">Яркий розовый</button>
-          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('blue')">Снежно-голубой</button>
-          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('emerald')">Изумрудная ель</button>
-          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('gold')">Золотая ночь</button>
-          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('red')">Красный праздничный</button>
+          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('rose')">Нежный румянец</button>
+          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('crimson')">Алый бархат</button>
+          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('berry')">Ягодный рубин</button>
+          <button type="button" class="btn-outline btn-sm" onclick="applyTheme('violet')">Фиолетовый неон</button>
         </div>
       </div>
 
@@ -446,7 +446,7 @@
         </div>
         <div class="color-item">
           <label class="form-label"><span>Градиент конец</span></label>
-          <input type="color" id="colGradEnd" value="#9D174D" oninput="renderPreview()">
+          <input type="color" id="colGradEnd" value="#9333EA" oninput="renderPreview()">
         </div>
       </div>
 
@@ -461,8 +461,8 @@
           </select>
         </div>
         <div class="field">
-          <label class="form-label"><span>Скругление</span><span id="radiusLabel">20px</span></label>
-          <input type="range" id="borderRadius" min="0" max="32" value="20" style="width:100%;" oninput="renderPreview()">
+          <label class="form-label"><span>Округлость</span><span id="radiusLabel">28px</span></label>
+          <input type="range" id="borderRadius" min="16" max="40" value="28" style="width:100%;" oninput="renderPreview()">
         </div>
       </div>
 
@@ -484,18 +484,24 @@
       </div>
 
       <div class="field">
-        <label class="form-label"><span>Декор и эффекты</span></label>
+        <label class="form-label"><span>Декор, анимация и смена оттенков</span></label>
         <div class="toggles-bar">
           <button type="button" class="toggle-btn active" onclick="toggleFlag('glow', this)">✨ Свечение кнопки</button>
           <button type="button" class="toggle-btn active" onclick="toggleFlag('garland', this)">🎄 Гирлянда</button>
           <button type="button" class="toggle-btn active" onclick="toggleFlag('sparkles', this)">🌟 Искры</button>
           <button type="button" class="toggle-btn active" onclick="toggleFlag('flakes', this)">❄ Снежинки</button>
+          <button type="button" class="toggle-btn active" onclick="toggleFlag('anim', this)">🎬 Анимация</button>
           <button type="button" class="toggle-btn active" id="togAutoRotate" onclick="toggleAutoRotate(this)">🔄 Авторотация 30/30</button>
-          <button type="button" class="toggle-btn active" id="togPatternCycle" onclick="togglePatternCycle(this)">🎨 1200 узоров / контакт</button>
+          <button type="button" class="toggle-btn active" id="togPatternCycle" onclick="togglePatternCycle(this)">🎨 Смена оттенков</button>
         </div>
       </div>
 
-      <!-- 30 вариантов основного текста и 30 вариантов маркированного списка -->
+      <div class="buttons-row" style="margin-top:8px;">
+        <button type="button" class="btn-purple btn-sm" style="flex:1;" onclick="cycleShadeNow()">
+          🌈 Следующий оттенок (розовый / красный / фиолетовый)
+        </button>
+      </div>
+
       <div class="pool-box">
         <div class="field">
           <label class="form-label">
@@ -523,7 +529,6 @@
       </div>
     </div>
 
-    <!-- ОКНО 3: ПРЕДПРОСМОТР И HTML -->
     <div class="win-card">
       <div class="panel-title">
         <div class="panel-title-left">3. Предпросмотр и HTML</div>
@@ -544,7 +549,6 @@
   </div>
 </div>
 
-<!-- НИЖНЯЯ ПАНЕЛЬ ЗАПУСКА -->
 <div class="launch-bar">
   <div class="launch-inner">
     <button id="go" onclick="goNext()" disabled>🚀 ЗАПУСК — скопировать HTML и далее</button>
@@ -621,35 +625,35 @@
   ];
 
   const THEMES = {
-    pink:    { name: "Яркий розовый",        btn: "#EC4899", border: "#F472B6", g1: "#FF2E7E", g2: "#9D174D" },
-    blue:    { name: "Снежно-голубой",       btn: "#0EA5E9", border: "#38BDF8", g1: "#0284C7", g2: "#1E3A8A" },
-    emerald: { name: "Изумрудная ель",       btn: "#10B981", border: "#34D399", g1: "#059669", g2: "#064E3B" },
-    gold:    { name: "Золотая ночь",         btn: "#D97706", border: "#FBBF24", g1: "#F59E0B", g2: "#78350F" },
-    red:     { name: "Красный праздничный",  btn: "#E11D48", border: "#FB7185", g1: "#F43F5E", g2: "#881337" }
+    pink:    { name: "Яркий розовый",     btn: "#EC4899", border: "#F472B6", g1: "#FF2E7E", g2: "#9333EA" },
+    rose:    { name: "Нежный румянец",    btn: "#FB7185", border: "#FDA4AF", g1: "#F472B6", g2: "#E11D48" },
+    crimson: { name: "Алый бархат",       btn: "#E11D48", border: "#FB7185", g1: "#DC2626", g2: "#881337" },
+    berry:   { name: "Ягодный рубин",     btn: "#DB2777", border: "#F472B6", g1: "#BE185D", g2: "#6B21A8" },
+    violet:  { name: "Фиолетовый неон",   btn: "#9333EA", border: "#C084FC", g1: "#C026D3", g2: "#4C1D95" }
   };
 
-  /* ===== 1 200 комбинаций тем и узоров рамок (20 * 10 * 6 = 1200) ===== */
+  /* ===== 1 200 оттенков строго в диапазоне: розовый -> красный -> фиолетовый ===== */
   const BASE_PALETTES_20 = [
-    { name: "Яркий розовый",       btn: "#EC4899", border: "#F472B6", g1: "#FF2E7E", g2: "#9D174D", tint: "#FDF2F8" },
-    { name: "Снежно-голубой",      btn: "#0EA5E9", border: "#38BDF8", g1: "#0284C7", g2: "#1E3A8A", tint: "#F0F9FF" },
-    { name: "Изумрудная ель",      btn: "#10B981", border: "#34D399", g1: "#059669", g2: "#064E3B", tint: "#ECFDF5" },
-    { name: "Золотая ночь",        btn: "#D97706", border: "#FBBF24", g1: "#F59E0B", g2: "#78350F", tint: "#FFFBEB" },
-    { name: "Красный праздничный", btn: "#E11D48", border: "#FB7185", g1: "#F43F5E", g2: "#881337", tint: "#FFF1F2" },
-    { name: "Фиолетовый сумерки",  btn: "#9333EA", border: "#C084FC", g1: "#A855F7", g2: "#4C1D95", tint: "#FAF5FF" },
-    { name: "Бирюзовый бриз",      btn: "#0D9488", border: "#2DD4BF", g1: "#14B8A6", g2: "#134E4A", tint: "#F0FDFA" },
-    { name: "Мандариновый закат",  btn: "#EA580C", border: "#FB923C", g1: "#F97316", g2: "#7C2D12", tint: "#FFF7ED" },
-    { name: "Королевский синий",   btn: "#2563EB", border: "#60A5FA", g1: "#3B82F6", g2: "#1E3A8A", tint: "#EFF6FF" },
-    { name: "Малиновый бархат",    btn: "#DB2777", border: "#F472B6", g1: "#EC4899", g2: "#831843", tint: "#FDF2F8" },
-    { name: "Оливковый мох",       btn: "#65A30D", border: "#A3E635", g1: "#84CC16", g2: "#365314", tint: "#F7FEE7" },
-    { name: "Индиго север",        btn: "#4F46E5", border: "#818CF8", g1: "#6366F1", g2: "#312E81", tint: "#EEF2FF" },
-    { name: "Гранат и рубин",      btn: "#DC2626", border: "#F87171", g1: "#EF4444", g2: "#7F1D1D", tint: "#FEF2F2" },
-    { name: "Небесный циан",       btn: "#0891B2", border: "#22D3EE", g1: "#06B6D4", g2: "#164E63", tint: "#ECFEFF" },
-    { name: "Сливовый десерт",     btn: "#C026D3", border: "#E879F9", g1: "#D946EF", g2: "#701A75", tint: "#FDF4FF" },
-    { name: "Янтарный мёд",        btn: "#CA8A04", border: "#FACC15", g1: "#EAB308", g2: "#713F12", tint: "#FEFCE8" },
-    { name: "Мятный иней",         btn: "#059669", border: "#6EE7B7", g1: "#10B981", g2: "#065F46", tint: "#ECFDF5" },
-    { name: "Коралловый риф",      btn: "#E11D48", border: "#FDA4AF", g1: "#FB7185", g2: "#9F1239", tint: "#FFF1F2" },
-    { name: "Сапфировая ночь",     btn: "#1D4ED8", border: "#93C5FD", g1: "#2563EB", g2: "#172554", tint: "#EFF6FF" },
-    { name: "Бронзовый уют",       btn: "#B45309", border: "#FCD34D", g1: "#D97706", g2: "#451A03", tint: "#FFFBEB" }
+    { name: "Яркий розовый",      btn: "#EC4899", border: "#F472B6", g1: "#FF2E7E", g2: "#9D174D", tint: "#FDF2F8" },
+    { name: "Малиновый неон",     btn: "#DB2777", border: "#F472B6", g1: "#EC4899", g2: "#831843", tint: "#FDF2F8" },
+    { name: "Фламинго рассвет",   btn: "#F43F5E", border: "#FDA4AF", g1: "#FB7185", g2: "#BE123C", tint: "#FFF1F2" },
+    { name: "Красный праздничный",btn: "#E11D48", border: "#FB7185", g1: "#F43F5E", g2: "#881337", tint: "#FFF1F2" },
+    { name: "Гранат и рубин",     btn: "#DC2626", border: "#F87171", g1: "#EF4444", g2: "#7F1D1D", tint: "#FEF2F2" },
+    { name: "Карминовый бархат",  btn: "#BE123C", border: "#FB7185", g1: "#E11D48", g2: "#4C0519", tint: "#FFF1F2" },
+    { name: "Сливовый десерт",    btn: "#C026D3", border: "#E879F9", g1: "#D946EF", g2: "#701A75", tint: "#FDF4FF" },
+    { name: "Фиолетовый сумерки", btn: "#9333EA", border: "#C084FC", g1: "#A855F7", g2: "#4C1D95", tint: "#FAF5FF" },
+    { name: "Орхидея бархат",     btn: "#A21CAF", border: "#F0ABFC", g1: "#EC4899", g2: "#581C87", tint: "#FDF4FF" },
+    { name: "Аметистовый закат",  btn: "#7E22CE", border: "#D8B4FE", g1: "#DB2777", g2: "#3B0764", tint: "#FAF5FF" },
+    { name: "Коралловый рубин",   btn: "#E11D48", border: "#FDA4AF", g1: "#FB7185", g2: "#9F1239", tint: "#FFF1F2" },
+    { name: "Розовый кварц",      btn: "#F472B6", border: "#F9A8D4", g1: "#FF6B9D", g2: "#A855F7", tint: "#FDF2F8" },
+    { name: "Вишнёвый глянец",    btn: "#9F1239", border: "#FDA4AF", g1: "#E11D48", g2: "#581C87", tint: "#FFF1F2" },
+    { name: "Маджента вспышка",   btn: "#D946EF", border: "#F5D0FE", g1: "#FF2E7E", g2: "#6B21A8", tint: "#FDF4FF" },
+    { name: "Пурпурный шёлк",     btn: "#86198F", border: "#E879F9", g1: "#C026D3", g2: "#3B0764", tint: "#FDF4FF" },
+    { name: "Брусничный закат",   btn: "#BE185D", border: "#F9A8D4", g1: "#F43F5E", g2: "#701A75", tint: "#FDF2F8" },
+    { name: "Алый неон",          btn: "#EF4444", border: "#FCA5A5", g1: "#FF2E7E", g2: "#991B1B", tint: "#FEF2F2" },
+    { name: "Сиреневый рубин",    btn: "#9333EA", border: "#E879F9", g1: "#EC4899", g2: "#311042", tint: "#FAF5FF" },
+    { name: "Ягодный пунш",       btn: "#DB2777", border: "#FDA4AF", g1: "#E11D48", g2: "#7E22CE", tint: "#FDF2F8" },
+    { name: "Ультра-фиолет",      btn: "#6D28D9", border: "#C4B5FD", g1: "#EC4899", g2: "#2E1065", tint: "#F5F3FF" }
   ];
 
   const BORDER_PATTERNS_10 = [
@@ -665,7 +669,7 @@
     { cssStyle: "dashed", width: 3, ornament: "❋ · ❋ · ❋ · ❋" }
   ];
 
-  const RADII_6 = [0, 8, 14, 18, 22, 26];
+  const RADII_6 = [20, 24, 28, 32, 36, 40];
   const TOTAL_PATTERNS_1200 = BASE_PALETTES_20.length * BORDER_PATTERNS_10.length * RADII_6.length;
 
   let parsedBatch = [];
@@ -674,7 +678,7 @@
   let patternOffset = 0;
   let autoRotate = true;
   let cyclePatternPerContact = true;
-  let flags = { glow: true, garland: true, sparkles: true, flakes: true };
+  let flags = { glow: true, garland: true, sparkles: true, flakes: true, anim: true };
   let activeBullets = [];
 
   function getPatternCombo(idx) {
@@ -709,13 +713,18 @@
     renderPreview();
   }
 
+  function cycleShadeNow() {
+    patternOffset = (patternOffset + 1) % TOTAL_PATTERNS_1200;
+    applyContactPattern(true);
+    saveAllPageData(false);
+  }
+
   function togglePatternCycle(btn) {
     cyclePatternPerContact = !cyclePatternPerContact;
     btn.classList.toggle('active', cyclePatternPerContact);
     if (cyclePatternPerContact) applyContactPattern(true);
   }
 
-  /* ===== Даты ===== */
   function getDates() {
     const now = new Date();
     const p = n => String(n).padStart(2, '0');
@@ -737,7 +746,6 @@
     return 'https://' + s;
   }
 
-  /* ===== Пулы 30/30 и авторотация ===== */
   function parsePool(id, maxLen = 30) {
     return document.getElementById(id).value
       .split(/\r?\n/)
@@ -785,7 +793,6 @@
     btn.classList.toggle('active', autoRotate);
   }
 
-  /* ===== Парсинг базы ===== */
   function extractData(text) {
     if (!text) return null;
     const dateMatch = text.match(/\b(\d{1,2}\.\d{1,2}\.\d{4})\b/);
@@ -941,7 +948,6 @@
     } catch (e) { showStatus('⚠️ Разрешите доступ к буферу или вставьте через Ctrl+V', 'err'); }
   }
 
-  /* ===== Редактор буллитов и тем ===== */
   function renderBulletsEditor() {
     const wrap = document.getElementById('activeBulletsList');
     wrap.innerHTML = '';
@@ -980,7 +986,6 @@
     renderPreview();
   }
 
-  /* ===== Подстановки и сборка HTML-открытки (защита BiDi / RTL + табличная сетка) ===== */
   function substitute(str) {
     const { today, tomorrow } = getDates();
     const r = parsedBatch[currentBatchIndex];
@@ -1012,7 +1017,6 @@
     const activeIdx = parsedBatch.length ? (currentBatchIndex + patternOffset) : (bodyCursor + patternOffset);
     const combo = getPatternCombo(activeIdx);
 
-    const badge = isolateText(substitute(document.getElementById('cardBadge').value));
     const title = isolateText(substitute(document.getElementById('cardTitle').value));
     const bodyText = isolateText(substitute(document.getElementById('cardBodyText').value));
     const ctaText = isolateText(substitute(document.getElementById('cardCtaText').value));
@@ -1031,10 +1035,12 @@
     const borderCss = bStyle === 'none' ? 'border:none;' : `border:2px ${bStyle} ${borderCol};`;
     const alignText = isRtl ? 'right' : 'left';
     const garland = flags.garland
-      ? `<table role="presentation" dir="ltr" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;margin:0 auto 8px auto;border-collapse:collapse;direction:ltr;"><tr><td align="center" style="font-size:15px;line-height:1.3;text-align:center;direction:ltr;">${isolateText('🎄 &nbsp; ✨ &nbsp; ❄️ &nbsp; 🌟 &nbsp; ❄️ &nbsp; ✨ &nbsp; 🎄')}</td></tr></table>`
+      ? `<table role="presentation" dir="ltr" width="100%" cellspacing="0" cellpadding="0" border="0" class="card-garland" style="width:100%;max-width:560px;margin:0 auto 8px auto;border-collapse:collapse;direction:ltr;"><tr><td align="center" style="font-size:15px;line-height:1.3;text-align:center;direction:ltr;">${isolateText('🎄 &nbsp; ✨ &nbsp; ❄️ &nbsp; 🌟 &nbsp; ❄️ &nbsp; ✨ &nbsp; 🎄')}</td></tr></table>`
       : '';
     const sparkles = flags.sparkles ? '✨ ' : '';
     const flake = flags.flakes ? ' ❄' : '';
+    const ctaGlow = flags.glow ? `box-shadow:0 10px 26px ${btnCol}66;` : '';
+    const animClass = flags.anim ? 'card-animated' : '';
 
     const bulletsHtml = activeBullets
       .map(b => b.trim()).filter(Boolean)
@@ -1053,30 +1059,30 @@
 <table role="presentation" dir="ltr" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;direction:ltr;">
   <tr>
     <td align="center" style="padding:0;direction:ltr;">
-      <table role="presentation" dir="ltr" width="560" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;margin:0 auto;background-color:#ffffff;${borderCss}border-radius:${radius};border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;text-align:${alignText};direction:ltr;">
+      <table role="presentation" dir="ltr" width="560" cellspacing="0" cellpadding="0" border="0" class="${animClass}" style="width:100%;max-width:560px;margin:0 auto;background-color:#ffffff;${borderCss}border-radius:${radius};overflow:hidden;border-collapse:separate;border-spacing:0;font-family:Arial,Helvetica,sans-serif;text-align:${alignText};direction:ltr;">
         <tr>
-          <td align="center" bgcolor="${g1}" style="background-color:${g1};background-image:linear-gradient(135deg,${g1},${g2});padding:20px 20px 14px 20px;text-align:center;color:#ffffff;direction:ltr;">
-            <div style="display:inline-block;background-color:rgba(255,255,255,0.22);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;color:#ffffff;direction:ltr;">
+          <td align="center" bgcolor="${g1}" class="card-hero" style="background-color:${g1};background-image:linear-gradient(135deg,${g1},${btnCol},${g2});background-size:200% 200%;padding:24px 22px 18px 22px;text-align:center;color:#ffffff;direction:ltr;">
+            <div style="display:inline-block;background-color:rgba(255,255,255,0.22);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;color:#ffffff;direction:ltr;">
               ${isolateText(sparkles + substitute(document.getElementById('cardBadge').value) + flake)}
             </div>
-            <h2 style="margin:0;font-size:21px;line-height:1.3;font-weight:800;color:#ffffff;text-align:center;direction:ltr;">${title}</h2>
+            <h2 style="margin:0;font-size:22px;line-height:1.3;font-weight:800;color:#ffffff;text-align:center;direction:ltr;">${title}</h2>
           </td>
         </tr>
         <tr>
-          <td align="center" bgcolor="${combo.palette.tint}" style="background-color:${combo.palette.tint};border-top:1px solid ${borderCol};border-bottom:1px solid ${borderCol};padding:5px 12px;font-size:12px;color:${btnCol};font-weight:700;text-align:center;direction:ltr;">
+          <td align="center" bgcolor="${combo.palette.tint}" style="background-color:${combo.palette.tint};border-top:1px solid ${borderCol};border-bottom:1px solid ${borderCol};padding:6px 14px;font-size:12px;color:${btnCol};font-weight:700;text-align:center;direction:ltr;">
             ${isolateText(combo.pattern.ornament)}
           </td>
         </tr>
         <tr>
-          <td align="${alignText}" style="padding:20px;color:#1e293b;text-align:${alignText};direction:ltr;">
-            <p style="margin:0 0 14px 0;font-size:14px;line-height:1.55;color:#334155;text-align:${alignText};direction:ltr;">${bodyText}</p>
+          <td align="${alignText}" style="padding:22px;color:#1e293b;text-align:${alignText};direction:ltr;">
+            <p style="margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#334155;text-align:${alignText};direction:ltr;">${bodyText}</p>
             <table role="presentation" dir="ltr" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;margin-bottom:18px;border-collapse:collapse;direction:ltr;">
               ${bulletsHtml}
             </table>
             <table role="presentation" dir="ltr" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto;border-collapse:collapse;direction:ltr;">
               <tr>
-                <td align="center" bgcolor="${btnCol}" style="background-color:${btnCol};border-radius:10px;text-align:center;">
-                  <a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:${btnCol};color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;">${ctaText}</a>
+                <td align="center" bgcolor="${btnCol}" style="background-color:${btnCol};border-radius:999px;text-align:center;${ctaGlow}">
+                  <a href="${url}" target="_blank" rel="noopener noreferrer" class="card-cta" style="display:inline-block;background-color:${btnCol};color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;padding:13px 28px;border-radius:999px;">${ctaText}</a>
                 </td>
               </tr>
             </table>
@@ -1084,7 +1090,7 @@
           </td>
         </tr>
         <tr>
-          <td align="center" bgcolor="#f8fafc" style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:12px 18px;text-align:center;font-size:12px;color:#64748b;direction:ltr;">
+          <td align="center" bgcolor="#fdf2f8" style="background-color:#fdf2f8;border-top:1px solid #fbcfe8;padding:13px 18px;text-align:center;font-size:12px;color:#831843;direction:ltr;">
             ${footer}
           </td>
         </tr>
@@ -1098,10 +1104,29 @@
     document.getElementById('radiusLabel').textContent = document.getElementById('borderRadius').value + 'px';
     const html = buildCardHtml();
     document.getElementById('code').value = html;
-    document.getElementById('preview').srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:14px;background:#0f172a;">${html}</body></html>`;
+    const animCss = `
+      @keyframes cardEnter {
+        0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      @keyframes floatPulse {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      .card-animated { animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .card-animated .card-hero { animation: gradientShift 6s ease infinite; }
+      .card-animated .card-cta { transition: transform 0.2s ease, filter 0.2s ease; }
+      .card-animated .card-cta:hover { transform: scale(1.04); filter: brightness(1.08); }
+      .card-animated .card-garland { animation: floatPulse 3s ease-in-out infinite; }
+    `;
+    document.getElementById('preview').srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${animCss}</style></head><body style="margin:0;padding:14px;background:#14071d;">${html}</body></html>`;
   }
 
-  /* ===== Копирование и запуск ===== */
   async function copyToClipboard(text) {
     try { await navigator.clipboard.writeText(text); }
     catch (e) {
@@ -1190,12 +1215,11 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* ===== Сохранение ВСЕХ данных страницы (localStorage) ===== */
-  const STORAGE_KEY = 'conveyor_alice_pp26_full_v3';
+  const STORAGE_KEY = 'conveyor_alice_pp26_full_v4_pink_red_purple';
 
   function collectFullPageState() {
     return {
-      version: 3,
+      version: 4,
       savedAt: new Date().toISOString(),
       rawInput: document.getElementById('input').value,
       parsedBatch: parsedBatch,
@@ -1236,7 +1260,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (notify) {
         showStatus(
-          `💾 Сохранено всё: база (${parsedBatch.length} конт.), 1200 узоров, пулы 30/30 и настройки`,
+          `💾 Сохранено всё: база (${parsedBatch.length} конт.), 1200 оттенков розово-красно-фиолетовых, пулы 30/30`,
           'ok'
         );
       }
@@ -1291,7 +1315,8 @@
           glow: st.flags.glow !== false,
           garland: st.flags.garland !== false,
           sparkles: st.flags.sparkles !== false,
-          flakes: st.flags.flakes !== false
+          flakes: st.flags.flakes !== false,
+          anim: st.flags.anim !== false
         };
       }
       if (typeof st.autoRotate === 'boolean') autoRotate = st.autoRotate;
@@ -1322,7 +1347,8 @@
       ['glow', '✨ Свечение кнопки'],
       ['garland', '🎄 Гирлянда'],
       ['sparkles', '🌟 Искры'],
-      ['flakes', '❄ Снежинки']
+      ['flakes', '❄ Снежинки'],
+      ['anim', '🎬 Анимация']
     ];
     document.querySelectorAll('.toggles-bar .toggle-btn').forEach(btn => {
       const txt = btn.textContent.trim();
@@ -1354,7 +1380,7 @@
     document.getElementById('dirMode').value = 'ltr';
     bodyCursor = 0;
     patternOffset = 0;
-    flags = { glow: true, garland: true, sparkles: true, flakes: true };
+    flags = { glow: true, garland: true, sparkles: true, flakes: true, anim: true };
     autoRotate = true;
     cyclePatternPerContact = true;
     syncToggleButtons();
@@ -1364,7 +1390,6 @@
     showStatus('↺ Все сохранённые данные страницы сброшены', 'ok');
   }
 
-  /* ===== Инициализация ===== */
   document.getElementById('mskBadge').textContent = 'Дата: ' + getDates().today;
   document.getElementById('bodiesPool').value = BODIES_POOL_30.join('\n');
   document.getElementById('bulletsPool').value = BULLETS_POOL_30.join('\n');
