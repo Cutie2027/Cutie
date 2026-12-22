@@ -28,7 +28,7 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
-    .panel-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .panel-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(236, 72, 153, 0.18); color: #fbcfe8; border: 1px solid rgba(236, 72, 153, 0.35); }
     .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
     @media (max-width: 1020px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -105,7 +105,7 @@
     <div class="field" style="margin-top:12px;margin-bottom:0;">
       <label class="form-label"><span>Ссылка для кнопки «Личный кабинет»</span></label>
       <div class="link-row">
-        <input type="text" id="link" placeholder="https://..." oninput="renderPreview(); saveCardSettings(false);">
+        <input type="text" id="link" placeholder="https://..." oninput="renderPreview()">
         <button type="button" class="btn-primary" onclick="pasteLink()">📋 Вставить ссылку</button>
       </div>
     </div>
@@ -114,13 +114,10 @@
 
   <div class="grid-2">
     <div class="win-card">
-      <div class="panel-title">
-        <span>Настройки открытки</span>
-        <button type="button" class="btn-green" style="padding:6px 12px;font-size:12px;" onclick="saveCardSettings(true)">Сохранить настройки открытки</button>
-      </div>
+      <div class="panel-title"><span>Настройки открытки</span></div>
       <div class="field">
         <label class="form-label"><span>Тема письма</span></label>
-        <input type="text" id="cardSubject" value="«Плюс» — {ФИО_ПОЛНОЕ}" oninput="renderPreview()">
+        <input type="text" id="cardSubject" value="Подготовка к продлению подписки «Плюс» — {ФИО_ПОЛНОЕ}" oninput="renderPreview()">
       </div>
       <div class="field-row">
         <div class="field">
@@ -129,12 +126,12 @@
         </div>
         <div class="field">
           <label class="form-label"><span>Цена / тариф</span></label>
-          <input type="text" id="cardPrice" value="899 ₽ / мес." oninput="renderPreview()">
+          <input type="text" id="cardPrice" value="1399 ₽ / мес." oninput="renderPreview()">
         </div>
       </div>
       <div class="field">
         <label class="form-label"><span>Заголовок в шапке</span></label>
-        <input type="text" id="cardHeroTitle" value="Ваше управление подпиской «Плюс»" oninput="renderPreview()">
+        <input type="text" id="cardHeroTitle" value="Подготовка к продлению подписки «Плюс»" oninput="renderPreview()">
       </div>
       <div class="field">
         <label class="form-label"><span>Приветствие</span></label>
@@ -156,22 +153,22 @@
       </div>
       <div class="field">
         <label class="form-label"><span>Пункт 1 (Платёжные данные)</span></label>
-        <input type="text" id="item1Title" value="Реквизиты для оплаты" oninput="renderPreview()">
+        <input type="text" id="item1Title" value="Платёжные данные" oninput="renderPreview()">
         <input type="text" id="item1Text" style="margin-top:6px;" value="Проверить карту списания и управлять продлением можно в настройках." oninput="renderPreview()">
       </div>
       <div class="field">
         <label class="form-label"><span>Пункт 2 (Контроль уведомлений)</span></label>
-        <input type="text" id="item2Title" value="Настройка уведомлений" oninput="renderPreview()">
-        <input type="text" id="item2Text" style="margin-top:6px;" value="Плановые операции по подписке отображаются в личном кабинете с предварительным оповещением." oninput="renderPreview()">
+        <input type="text" id="item2Title" value="Контроль уведомлений" oninput="renderPreview()">
+        <input type="text" id="item2Text" style="margin-top:6px;" value="Система заранее оповещает обо всех плановых операциях по подписке." oninput="renderPreview()">
       </div>
       <div class="field">
         <label class="form-label"><span>Пункт 3 (Чеки и отчёты)</span></label>
-        <input type="text" id="item3Title" value="Оплаты" oninput="renderPreview()">
+        <input type="text" id="item3Title" value="Чеки и отчёты" oninput="renderPreview()">
         <input type="text" id="item3Text" style="margin-top:6px;" value="Все электронные чеки об оплате сохраняются в личном кабинете." oninput="renderPreview()">
       </div>
       <div class="field">
         <label class="form-label"><span>Примечание перед подвалом</span></label>
-        <input type="text" id="cardNote" value="Указанные данные отражают текущее описание подписки; итоговые условия смотрите в кабинете." oninput="renderPreview()">
+        <input type="text" id="cardNote" value="Стоимость и статус тарифа указаны по актуальному описанию и не гарантируют списание." oninput="renderPreview()">
       </div>
       <div class="field-row">
         <div class="field">
@@ -182,9 +179,6 @@
           <label class="form-label"><span>Ссылка отписки</span></label>
           <input type="text" id="cardUnsubText" value="Отписаться от рассылки" oninput="renderPreview()">
         </div>
-      </div>
-      <div class="buttons-row">
-        <button type="button" class="btn-green" style="flex:1;" onclick="saveCardSettings(true)">Сохранить настройки открытки</button>
       </div>
     </div>
 
@@ -212,15 +206,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'conveyor_alice_plus_notice_v2';
-  const CARD_SETTINGS_KEY = 'conveyor_alice_plus_card_settings_v2';
-  const CARD_FIELD_IDS = [
-    'cardSubject','cardBadge','cardPrice','cardHeroTitle','cardGreeting','cardLead',
-    'cardCta','cardSectionTitle','item1Title','item1Text','item2Title','item2Text',
-    'item3Title','item3Text','cardNote','cardFooterLeft','cardUnsubText'
-  ];
-  const ALL_FIELD_IDS = ['input','link', ...CARD_FIELD_IDS];
-
+  const STORAGE_KEY = 'conveyor_alice_plus_notice_v1';
   let parsedBatch = [];
   let currentBatchIndex = 0;
 
@@ -249,7 +235,7 @@
     const { today, tomorrow } = getDates();
     const r = parsedBatch[currentBatchIndex];
     const fullFio = r ? r.fio.toUpperCase() : 'МИТЕЛЕВА ТАТЬЯНА ВИКТОРОВНА';
-    const price = document.getElementById('cardPrice').value || '899 ₽ / мес.';
+    const price = document.getElementById('cardPrice').value || '1399 ₽ / мес.';
     return String(str || '')
       .replace(/\{ФИО_ПОЛНОЕ\}/g, fullFio)
       .replace(/\{ФИО\}/g, fullFio)
@@ -455,7 +441,6 @@
         const idx = Number(inp.dataset.emailIndex);
         if (parsedBatch[currentBatchIndex]) {
           parsedBatch[currentBatchIndex].selectedEmail = parsedBatch[currentBatchIndex].emails[idx];
-          saveAllPageData(false);
         }
       });
     });
@@ -465,8 +450,8 @@
     document.getElementById('btn-next').disabled = currentBatchIndex === parsedBatch.length - 1;
   }
 
-  function prevBatchItem() { if (currentBatchIndex > 0) { currentBatchIndex--; updateBatchUI(); renderPreview(); saveAllPageData(false); } }
-  function nextBatchItem() { if (currentBatchIndex < parsedBatch.length - 1) { currentBatchIndex++; updateBatchUI(); renderPreview(); saveAllPageData(false); } }
+  function prevBatchItem() { if (currentBatchIndex > 0) { currentBatchIndex--; updateBatchUI(); renderPreview(); } }
+  function nextBatchItem() { if (currentBatchIndex < parsedBatch.length - 1) { currentBatchIndex++; updateBatchUI(); renderPreview(); } }
 
   async function copyBatchEmail() {
     if (!parsedBatch.length) return;
@@ -491,23 +476,15 @@
     if (!parsedBatch.length || currentBatchIndex >= parsedBatch.length) return;
     const r = parsedBatch[currentBatchIndex];
     await copyHtml(buildCardHtml());
-
-    // Удаляем старую ссылку для кнопки после ЗАПУСК
-    document.getElementById('link').value = '';
     document.getElementById('launch-status').textContent = 'скопировано: ' + r.fio;
-
     currentBatchIndex++;
     if (currentBatchIndex >= parsedBatch.length) {
       document.getElementById('go').disabled = true;
-      renderPreview();
-      saveAllPageData(false);
-      showStatus('Все получатели обработаны. Ссылка очищена.', 'ok');
+      showStatus('Все получатели обработаны.', 'ok');
       return;
     }
     updateBatchUI();
     renderPreview();
-    saveAllPageData(false);
-    showStatus(`Открытка скопирована (${r.fio}). Старая ссылка удалена.`, 'ok');
   }
 
   function resetQueue() {
@@ -516,7 +493,6 @@
     document.getElementById('go').disabled = false;
     updateBatchUI();
     renderPreview();
-    saveAllPageData(false);
   }
 
   function clearContacts() {
@@ -541,33 +517,14 @@
     a.click();
   }
 
-  function collectCardSettings() {
-    return Object.fromEntries(CARD_FIELD_IDS.map(id => [id, document.getElementById(id).value]));
-  }
-
-  function saveCardSettings(notify = true) {
-    const cardSettings = collectCardSettings();
-    localStorage.setItem(CARD_SETTINGS_KEY, JSON.stringify(cardSettings));
-    saveAllPageData(false);
-    if (notify) showStatus('Настройки открытки сохранены.', 'ok');
-  }
-
   function collectState() {
-    const fields = Object.fromEntries(ALL_FIELD_IDS.map(id => [id, document.getElementById(id).value]));
-    return {
-      fields,
-      cardSettings: collectCardSettings(),
-      parsedBatch,
-      currentBatchIndex,
-      launchStatus: document.getElementById('launch-status').textContent,
-      goDisabled: document.getElementById('go').disabled
-    };
+    const ids = ['input','link','cardSubject','cardBadge','cardPrice','cardHeroTitle','cardGreeting','cardLead','cardCta','cardSectionTitle','item1Title','item1Text','item2Title','item2Text','item3Title','item3Text','cardNote','cardFooterLeft','cardUnsubText'];
+    const fields = Object.fromEntries(ids.map(id => [id, document.getElementById(id).value]));
+    return { fields, parsedBatch, currentBatchIndex };
   }
 
   function saveAllPageData(notify = true) {
-    const state = collectState();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    localStorage.setItem(CARD_SETTINGS_KEY, JSON.stringify(state.cardSettings));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
     if (notify) showStatus('Данные сохранены.', 'ok');
   }
 
@@ -581,36 +538,18 @@
 
   function loadState() {
     try {
-      const savedCard = JSON.parse(localStorage.getItem(CARD_SETTINGS_KEY) || 'null');
       const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-
-      if (savedCard && typeof savedCard === 'object') {
-        Object.entries(savedCard).forEach(([id, val]) => {
-          const el = document.getElementById(id);
-          if (el && typeof val === 'string') el.value = val;
-        });
-      }
-      if (st) {
-        if (st.fields) Object.entries(st.fields).forEach(([id, val]) => {
-          const el = document.getElementById(id);
-          if (el && typeof val === 'string') el.value = val;
-        });
-        if (st.cardSettings && typeof st.cardSettings === 'object') {
-          Object.entries(st.cardSettings).forEach(([id, val]) => {
-            const el = document.getElementById(id);
-            if (el && typeof val === 'string') el.value = val;
-          });
-        }
-        if (Array.isArray(st.parsedBatch) && st.parsedBatch.length) {
-          parsedBatch = st.parsedBatch;
-          currentBatchIndex = Math.min(st.currentBatchIndex || 0, parsedBatch.length - 1);
-          document.getElementById('batch-nav-panel').style.display = 'block';
-          document.getElementById('go').disabled = !!st.goDisabled;
-          updateBatchUI();
-        }
-        if (typeof st.launchStatus === 'string') {
-          document.getElementById('launch-status').textContent = st.launchStatus;
-        }
+      if (!st) return;
+      if (st.fields) Object.entries(st.fields).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && typeof val === 'string') el.value = val;
+      });
+      if (Array.isArray(st.parsedBatch) && st.parsedBatch.length) {
+        parsedBatch = st.parsedBatch;
+        currentBatchIndex = Math.min(st.currentBatchIndex || 0, parsedBatch.length - 1);
+        document.getElementById('batch-nav-panel').style.display = 'block';
+        document.getElementById('go').disabled = false;
+        updateBatchUI();
       }
     } catch {}
   }
@@ -627,3 +566,4 @@
 </script>
 </body>
 </html>
+```[cite: 3]
