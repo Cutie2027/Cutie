@@ -3,295 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>КОНВЕЙЕР АЛИСА — с конструктором открыток</title>
+  <title>КОНВЕЙЕР АЛИСА — открытка «Подготовка к продлению»</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     :root {
-      --bg: #050208; --panel: rgba(18, 9, 28, 0.82); --card: rgba(34, 16, 48, 0.88);
-      --border: rgba(236, 72, 153, 0.22); --border-hi: rgba(168, 85, 247, 0.45);
-      --text: #f5e9f3; --muted: #b794b2; --green: #10b981; --blue: #c084fc;
-      --orange: #fb7185; --purple: #a855f7; --red: #e11d48; --pink: #ec4899;
+      --bg: #050208; --panel: rgba(18, 9, 28, 0.85); --card: rgba(34, 16, 48, 0.9);
+      --border: rgba(236, 72, 153, 0.24); --text: #f5e9f3; --muted: #b794b2;
+      --green: #10b981; --purple: #a855f7; --pink: #ec4899;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px 20px 100px 20px;
+      background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px 20px 96px 20px;
       background-image: radial-gradient(circle at 20% 0%, rgba(236, 72, 153, 0.16) 0%, transparent 50%),
                         radial-gradient(circle at 80% 5%, rgba(168, 85, 247, 0.16) 0%, transparent 50%);
     }
-    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .container { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     .main-header {
-      text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-      background: linear-gradient(90deg, #ff4d8d, #e11d48, #a855f7, #ec4899);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding: 6px 0;
+      text-align: center; font-size: 24px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      background: linear-gradient(90deg, #a855f7, #ec4899, #f43f5e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
-    .panel-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .panel-title-left { display: flex; align-items: center; gap: 10px; }
-    .panel-title-left::before { content: ''; width: 4px; height: 18px; background: linear-gradient(180deg, #ff4d8d, #9333ea); border-radius: 4px; box-shadow: 0 0 12px var(--pink); }
-    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(236, 72, 153, 0.18); color: #fbcfe8; border: 1px solid rgba(236, 72, 153, 0.38); }
-    .three-windows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
-    @media (max-width: 1080px) { .three-windows { grid-template-columns: 1fr; } }
-    .win-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+    .panel, .win-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .panel-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(236, 72, 153, 0.18); color: #fbcfe8; border: 1px solid rgba(236, 72, 153, 0.35); }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    @media (max-width: 1020px) { .grid-2 { grid-template-columns: 1fr; } }
     textarea, input[type="text"], select {
       width: 100%; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; color: #fff; font-family: 'Inter', sans-serif; font-size: 13px; outline: none; transition: border 0.2s, box-shadow 0.2s;
+      padding: 10px 12px; color: #fff; font-family: 'Inter', sans-serif; font-size: 13px; outline: none;
     }
-    textarea { resize: vertical; line-height: 1.45; }
     textarea.mono { font-family: 'Courier New', monospace; }
-    textarea:focus, input:focus, select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.22); }
-    .form-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; gap: 8px; }
-    .field { margin-bottom: 12px; }
+    .form-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .field { margin-bottom: 11px; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    button { border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-    .btn-primary { background: linear-gradient(135deg, #db2777, #9333ea); color: #fff; }
-    .btn-green { background: var(--green); color: #000; font-weight: 700; }
-    .btn-orange { background: linear-gradient(135deg, #f43f5e, #ec4899); color: #fff; font-weight: 700; }
-    .btn-purple { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; }
-    .btn-danger { background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(244, 63, 94, 0.45); color: #fecdd3; }
+    button { border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #9333ea, #ec4899, #f43f5e); color: #fff; }
+    .btn-green { background: var(--green); color: #052e16; font-weight: 700; }
+    .btn-purple { background: linear-gradient(135deg, #7e22ce, #ec4899); color: #fff; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
-    .buttons-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .btn-thick { min-height: 76px; padding: 16px 20px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; }
-    .link-row { display: flex; gap: 8px; align-items: stretch; }
-    .link-row input[type="text"] { flex: 1; }
-    .batch-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: rgba(0,0,0,0.35); padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); }
-    .batch-counter { font-size: 14px; font-weight: 700; color: #f9a8d4; font-family: monospace; }
-    .batch-current { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; position: relative; overflow: hidden; min-height: 120px; }
-    .batch-current::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: linear-gradient(180deg, #ff4d8d, #9333ea); box-shadow: 0 0 12px var(--pink); }
-    .batch-current .name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .batch-current .phone { font-family: 'Courier New', monospace; font-size: 13px; color: #e879f9; line-height: 1.45; }
-    .email-selector { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
-    .email-radio-label { display: flex; align-items: center; gap: 8px; font-family: 'Courier New', monospace; font-size: 13px; color: #fda4af; cursor: pointer; padding: 2px 6px; border-radius: 8px; }
-    .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    .color-item input[type="color"] { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 12px; background: #1a0b24; cursor: pointer; }
-    .toggles-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .toggle-btn { padding: 6px 11px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.4); color: var(--muted); }
-    .toggle-btn.active { background: linear-gradient(135deg, rgba(236, 72, 153, 0.28), rgba(168, 85, 247, 0.28)); border-color: var(--pink); color: #fff; }
-    .bullets-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-    .bullet-item { display: flex; gap: 6px; align-items: center; }
-    .bullet-item input { flex: 1; }
-    .vars-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-    .var-chip { font-size: 11px; background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(236, 72, 153, 0.35); color: #f5d0fe; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
-    .pool-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-hi); }
-    .pool-textarea { min-height: 92px; font-size: 11px; font-family: 'Courier New', monospace; }
-    .preview-frame { width: 100%; height: 520px; border: 1px solid var(--border); border-radius: 22px; background: #f5f5f7; margin-top: 8px; }
-    .code-view { width: 100%; min-height: 150px; font-size: 11px; font-family: 'Courier New', monospace; background: #0d0514; color: #fbcfe8; border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-top: 10px; display: none; }
-    #status { padding: 11px 15px; border-radius: 14px; font-size: 13px; font-weight: 500; display: none; margin-top: 12px; }
-    #status.ok { display: block; background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
-    #status.err { display: block; background: rgba(225, 29, 72, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
-    .launch-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; padding: 12px 20px; background: rgba(12, 5, 20, 0.94); backdrop-filter: blur(18px); border-top: 1px solid var(--border); }
-    .launch-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
-    #go { flex: 1; padding: 15px; border: none; border-radius: 16px; background: linear-gradient(135deg, #ff2e7e, #e11d48, #9333ea); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 1px; }
-    #launch-status { font-size: 12px; color: var(--muted); font-family: monospace; min-width: 150px; text-align: right; }
+    .buttons-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .batch-nav { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.35); padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; }
+    .batch-current { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .preview-frame { width: 100%; height: 680px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f7; }
+    .code-view { width: 100%; min-height: 160px; margin-top: 10px; display: none; font-family: 'Courier New', monospace; font-size: 11px; }
+    #status { margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-size: 13px; display: none; }
+    #status.ok { display: block; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    #status.err { display: block; background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .launch-bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(12, 5, 20, 0.94); border-top: 1px solid var(--border); padding: 12px 20px; z-index: 100; }
+    .launch-inner { max-width: 1220px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+    #go { flex: 1; padding: 14px; border-radius: 14px; background: linear-gradient(90deg, #9333ea, #ec4899, #f43f5e); color: #fff; font-size: 15px; font-weight: 800; }
   </style>
 </head>
 <body>
 <div class="container">
-  <div class="main-header">КОНВЕЙЕР АЛИСА — БАЗА И КОНСТРУКТОР ОТКРЫТОК</div>
+  <div class="main-header">КОНВЕЙЕР АЛИСА — ОТКРЫТКА «ПОДГОТОВКА К ПРОДЛЕНИЮ»</div>
 
   <div class="panel">
     <div class="panel-title">
-      <div class="panel-title-left">База контактов и управление очередью</div>
+      <span>База контактов и очередь</span>
       <span class="badge" id="mskBadge">Дата: —</span>
     </div>
     <div class="field">
       <label class="form-label">
-        <span>Исходные данные (база)</span>
-        <button class="btn-outline btn-sm" type="button" onclick="loadSample()">Загрузить пример</button>
+        <span>Исходные данные</span>
+        <button type="button" class="btn-outline" style="padding:4px 10px;font-size:11px;" onclick="loadSample()">Пример</button>
       </label>
-      <textarea id="input" class="mono" style="height:110px;" placeholder="Тимофеева Людмила Николаевна 09.08.1946 15235979&#10;├ L-timofeeva1946@yandex.ru&#10;└ +79108620769"></textarea>
+      <textarea id="input" class="mono" style="height:86px;" placeholder="Мителева Татьяна Викторовна 16.04.1949 15116842&#10;├ example@mail.ru&#10;└ +79164571903"></textarea>
     </div>
     <div class="buttons-row">
-      <button class="btn-primary" style="flex:1; padding:12px;" onclick="parseBatch()">📋 Разобрать и сохранить</button>
-      <button class="btn-green" style="padding:12px 16px;" onclick="saveAllPageData(true)">💾 Сохранить данные</button>
-      <button class="btn-outline" style="padding:12px 14px;" onclick="exportBackupJson()">⬇ Бэкап .json</button>
-      <button class="btn-danger" onclick="clearContacts()">Очистить базу</button>
+      <button class="btn-primary" style="flex:1;" onclick="parseBatch()">Разобрать и сохранить</button>
+      <button class="btn-green" onclick="saveAllPageData(true)">Сохранить</button>
+      <button class="btn-outline" onclick="exportBackupJson()">Бэкап .json</button>
+      <button class="btn-outline" onclick="clearContacts()">Очистить</button>
     </div>
 
-    <div id="batch-nav-panel" style="display:none; margin-top:16px;">
+    <div id="batch-nav-panel" style="display:none;margin-top:12px;">
       <div class="batch-nav">
-        <button class="btn-outline btn-sm" id="btn-prev" onclick="prevBatchItem()" disabled>← Назад</button>
-        <div class="batch-counter" id="batch-counter">0 из 0</div>
-        <button class="btn-outline btn-sm" id="btn-next" onclick="nextBatchItem()" disabled>Вперёд →</button>
+        <button class="btn-outline" id="btn-prev" onclick="prevBatchItem()" disabled>← Назад</button>
+        <strong id="batch-counter">0 из 0</strong>
+        <button class="btn-outline" id="btn-next" onclick="nextBatchItem()" disabled>Вперёд →</button>
       </div>
       <div class="batch-current">
-        <div class="name" id="batch-name-text">—</div>
-        <div class="phone" id="batch-phone">—</div>
-        <div class="email-selector" id="batch-email-selector"></div>
+        <div id="batch-name-text" style="font-weight:700;">—</div>
+        <div id="batch-phone" class="mono" style="font-size:12px;color:#e879f9;margin-top:4px;">—</div>
+        <div id="batch-email-selector" style="margin-top:6px;"></div>
       </div>
       <div class="buttons-row">
-        <button class="btn-purple btn-thick" style="flex:1;" onclick="copySubject()">📝 Копировать тему</button>
-        <button class="btn-orange btn-thick" style="flex:1;" onclick="copyBatchEmail()">📧 Копировать почту</button>
-        <button class="btn-primary btn-thick" style="flex:1;" onclick="copyFullText()">📄 Копировать текст полностью</button>
+        <button class="btn-purple" style="flex:1;" onclick="copySubject()">Копировать тему</button>
+        <button class="btn-primary" style="flex:1;" onclick="copyBatchEmail()">Копировать почту</button>
+        <button class="btn-green" style="flex:1;" onclick="copyCardVisual()">Копировать открытку</button>
       </div>
     </div>
 
-    <div class="field" style="margin-top:16px;">
-      <label class="form-label"><span>Ссылка для кнопки в открытке (URL)</span></label>
-      <div class="link-row">
-        <input type="text" id="link" placeholder="https://ваша-ссылка.ru/..." oninput="renderPreview()">
-        <button type="button" class="btn-primary" onclick="pasteLink()">📋 Вставить</button>
-      </div>
-    </div>
-    <div class="field" style="margin-bottom:0;">
-      <label class="form-label"><span>Ссылка «Отписаться от рассылки» (если пусто — используется основная ссылка)</span></label>
-      <input type="text" id="unsubscribeLink" placeholder="https://ваша-ссылка.ru/unsubscribe" oninput="renderPreview()">
+    <div class="field" style="margin-top:12px;margin-bottom:0;">
+      <label class="form-label"><span>Ссылка для кнопки «Личный кабинет»</span></label>
+      <input type="text" id="link" placeholder="https://..." oninput="renderPreview()">
     </div>
     <div id="status"></div>
   </div>
 
-  <div class="three-windows">
+  <div class="grid-2">
     <div class="win-card">
-      <div class="panel-title">
-        <div class="panel-title-left">1. Текст открытки</div>
-        <span class="badge">Тема одна</span>
-      </div>
-      <div class="vars-bar">
-        <span class="var-chip" onclick="copyToClipboard('{ФИО}')">{ФИО}</span>
-        <span class="var-chip" onclick="copyToClipboard('{ФИО_ПОЛНОЕ}')">{ФИО_ПОЛНОЕ}</span>
-        <span class="var-chip" onclick="copyToClipboard('{ДАТА}')">{ДАТА}</span>
-        <span class="var-chip" onclick="copyToClipboard('{tomorrow}')">{tomorrow}</span>
-        <span class="var-chip" onclick="copyToClipboard('{ССЫЛКА}')">{ССЫЛКА}</span>
-      </div>
+      <div class="panel-title"><span>Настройки открытки</span></div>
       <div class="field">
-        <label class="form-label"><span>Тема письма (единая)</span></label>
-        <input type="text" id="cardSubject" value="{ФИО}, напоминание по доступу к Алисе ({ДАТА})" oninput="renderPreview()">
+        <label class="form-label"><span>Тема письма</span></label>
+        <input type="text" id="cardSubject" value="Подготовка к продлению подписки «Плюс» — {ФИО_ПОЛНОЕ}" oninput="renderPreview()">
       </div>
       <div class="field-row">
         <div class="field">
-          <label class="form-label"><span>Бейдж в шапке</span></label>
-          <input type="text" id="cardBadge" value="Алиса Премиум" oninput="renderPreview()">
+          <label class="form-label"><span>Бейдж</span></label>
+          <input type="text" id="cardBadge" value="УВЕДОМЛЕНИЕ" oninput="renderPreview()">
         </div>
         <div class="field">
-          <label class="form-label"><span>Текст кнопки (CTA)</span></label>
-          <input type="text" id="cardCtaText" value="Управление подпиской" oninput="renderPreview()">
+          <label class="form-label"><span>Цена / тариф</span></label>
+          <input type="text" id="cardPrice" value="1399 ₽ / мес." oninput="renderPreview()">
         </div>
       </div>
       <div class="field">
-        <label class="form-label"><span>Заголовок открытки</span></label>
-        <input type="text" id="cardTitle" value="Здравствуйте, {ФИО}!" oninput="renderPreview()">
+        <label class="form-label"><span>Заголовок в шапке</span></label>
+        <input type="text" id="cardHeroTitle" value="Подготовка к продлению подписки «Плюс»" oninput="renderPreview()">
       </div>
       <div class="field">
-        <label class="form-label"><span>Основной текст письма</span></label>
-        <textarea id="cardBodyText" rows="4" oninput="renderPreview()"></textarea>
+        <label class="form-label"><span>Приветствие</span></label>
+        <input type="text" id="cardGreeting" value="Здравствуйте, {ФИО_ПОЛНОЕ}!" oninput="renderPreview()">
       </div>
       <div class="field">
-        <label class="form-label">
-          <span>Маркированный список</span>
-          <button type="button" class="btn-outline btn-sm" onclick="addBullet()">+ Пункт</button>
-        </label>
-        <div class="bullets-list" id="activeBulletsList"></div>
+        <label class="form-label"><span>Текст напоминания</span></label>
+        <textarea id="cardLead" rows="2" oninput="renderPreview()">Напоминаем, что через 2 дня состоится автоматическое списание {ЦЕНА} за продление подписки «Плюс» с привязанной карты.</textarea>
       </div>
       <div class="field-row">
         <div class="field">
-          <label class="form-label"><span>Подвал открытки</span></label>
-          <input type="text" id="cardFooter" value="Информационное сообщение сервиса · {ДАТА}" oninput="renderPreview()">
+          <label class="form-label"><span>Кнопка CTA</span></label>
+          <input type="text" id="cardCta" value="Личный кабинет" oninput="renderPreview()">
         </div>
         <div class="field">
-          <label class="form-label"><span>Текст ссылки отписки</span></label>
-          <input type="text" id="unsubscribeText" value="Отписаться от рассылки" oninput="renderPreview()">
+          <label class="form-label"><span>Заголовок блока</span></label>
+          <input type="text" id="cardSectionTitle" value="Детали вашего профиля" oninput="renderPreview()">
+        </div>
+      </div>
+      <div class="field">
+        <label class="form-label"><span>Пункт 1 (Платёжные данные)</span></label>
+        <input type="text" id="item1Title" value="Платёжные данные" oninput="renderPreview()">
+        <input type="text" id="item1Text" style="margin-top:6px;" value="Проверить карту списания и управлять продлением можно в настройках." oninput="renderPreview()">
+      </div>
+      <div class="field">
+        <label class="form-label"><span>Пункт 2 (Контроль уведомлений)</span></label>
+        <input type="text" id="item2Title" value="Контроль уведомлений" oninput="renderPreview()">
+        <input type="text" id="item2Text" style="margin-top:6px;" value="Система заранее оповещает обо всех плановых операциях по подписке." oninput="renderPreview()">
+      </div>
+      <div class="field">
+        <label class="form-label"><span>Пункт 3 (Чеки и отчёты)</span></label>
+        <input type="text" id="item3Title" value="Чеки и отчёты" oninput="renderPreview()">
+        <input type="text" id="item3Text" style="margin-top:6px;" value="Все электронные чеки об оплате сохраняются в личном кабинете." oninput="renderPreview()">
+      </div>
+      <div class="field">
+        <label class="form-label"><span>Примечание перед подвалом</span></label>
+        <input type="text" id="cardNote" value="Стоимость и статус тарифа указаны по актуальному описанию и не гарантируют списание." oninput="renderPreview()">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="form-label"><span>Подвал (левая часть)</span></label>
+          <input type="text" id="cardFooterLeft" value="Автоматическое письмо службы поддержки «Плюса»." oninput="renderPreview()">
+        </div>
+        <div class="field">
+          <label class="form-label"><span>Ссылка отписки</span></label>
+          <input type="text" id="cardUnsubText" value="Отписаться от рассылки" oninput="renderPreview()">
         </div>
       </div>
     </div>
 
     <div class="win-card">
       <div class="panel-title">
-        <div class="panel-title-left">2. Оформление и пулы 30/30</div>
-        <span class="badge" id="themeNameBadge">Единая тема</span>
+        <span>Предпросмотр открытки</span>
+        <span class="badge" id="prevToBadge">МИТЕЛЕВА ТАТЬЯНА ВИКТОРОВНА</span>
       </div>
-      <div class="color-grid">
-        <div class="color-item">
-          <label class="form-label"><span>Цвет кнопки</span></label>
-          <input type="color" id="colBtn" value="#EC4899" oninput="renderPreview()">
-        </div>
-        <div class="color-item">
-          <label class="form-label"><span>Цвет рамки</span></label>
-          <input type="color" id="colBorder" value="#F472B6" oninput="renderPreview()">
-        </div>
-        <div class="color-item">
-          <label class="form-label"><span>Градиент начало</span></label>
-          <input type="color" id="colGradStart" value="#FF2E7E" oninput="renderPreview()">
-        </div>
-        <div class="color-item">
-          <label class="form-label"><span>Градиент конец</span></label>
-          <input type="color" id="colGradEnd" value="#9333EA" oninput="renderPreview()">
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label class="form-label"><span>Стиль рамки</span></label>
-          <select id="borderStyle" onchange="renderPreview()">
-            <option value="solid" selected>Сплошная</option>
-            <option value="dashed">Пунктирная</option>
-            <option value="double">Двойная</option>
-            <option value="none">Без рамки</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="form-label"><span>Округлость</span><span id="radiusLabel">28px</span></label>
-          <input type="range" id="borderRadius" min="16" max="40" value="28" style="width:100%;" oninput="renderPreview()">
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label class="form-label"><span>Отображение ссылки</span></label>
-          <select id="urlDisplayMode" onchange="renderPreview()">
-            <option value="hide" selected>Скрыть прямую ссылку</option>
-            <option value="show">Показывать под кнопкой</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="form-label"><span>Направление текста</span></label>
-          <select id="dirMode" onchange="renderPreview()">
-            <option value="ltr" selected>LTR (слева направо)</option>
-            <option value="rtl">RTL (справа налево)</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label class="form-label"><span>Декор и анимация</span></label>
-        <div class="toggles-bar">
-          <button type="button" class="toggle-btn active" onclick="toggleFlag('glow', this)">✨ Свечение кнопки</button>
-          <button type="button" class="toggle-btn active" onclick="toggleFlag('garland', this)">🎄 Гирлянда</button>
-          <button type="button" class="toggle-btn active" onclick="toggleFlag('sparkles', this)">🌟 Искры</button>
-          <button type="button" class="toggle-btn active" onclick="toggleFlag('flakes', this)">❄ Снежинки</button>
-          <button type="button" class="toggle-btn active" onclick="toggleFlag('anim', this)">🎬 Анимация</button>
-        </div>
-      </div>
-      <div class="pool-box">
-        <div class="field">
-          <label class="form-label">
-            <span>Основной текст письма — 30 тем</span>
-            <span class="badge" id="bodiesCount">30 / 30</span>
-          </label>
-          <textarea id="bodiesPool" class="pool-textarea" oninput="updatePoolCounts()"></textarea>
-        </div>
-        <div class="field" style="margin-bottom:8px;">
-          <label class="form-label">
-            <span>Маркированный список — 30 пунктов</span>
-            <span class="badge" id="bulletsPoolCount">30 / 30</span>
-          </label>
-          <textarea id="bulletsPool" class="pool-textarea" oninput="updatePoolCounts()"></textarea>
-        </div>
-        <div class="buttons-row" style="margin-top:6px;">
-          <button type="button" class="btn-green btn-sm" style="flex:1;" onclick="saveAllPageData(true)">💾 Сохранить данные</button>
-          <button type="button" class="btn-outline btn-sm" onclick="resetSavedData()">↺ Сброс</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="win-card">
-      <div class="panel-title">
-        <div class="panel-title-left">3. Предпросмотр и HTML</div>
-        <span class="badge" id="prevToBadge">Гость</span>
-      </div>
-      <iframe class="preview-frame" id="preview"></iframe>
+      <iframe id="preview" class="preview-frame"></iframe>
       <div class="buttons-row">
-        <button type="button" class="btn-primary btn-sm" style="flex:1;" onclick="copyFullText()">📄 Копировать текст полностью</button>
-        <button type="button" class="btn-outline btn-sm" onclick="toggleCodeView()">&lt;/&gt; Код</button>
-        <button type="button" class="btn-green btn-sm" onclick="downloadHtml()">⬇ .html</button>
+        <button class="btn-primary" style="flex:1;" onclick="copyCardVisual()">Копировать открытку</button>
+        <button class="btn-outline" onclick="toggleCodeView()">&lt;/&gt; HTML</button>
+        <button class="btn-green" onclick="downloadHtml()">Скачать .html</button>
       </div>
       <textarea id="code" class="code-view" readonly></textarea>
     </div>
@@ -300,83 +195,16 @@
 
 <div class="launch-bar">
   <div class="launch-inner">
-    <button id="go" onclick="goNext()" disabled>🚀 ЗАПУСК — скопировать текст полностью и далее</button>
-    <button class="btn-outline" id="resetQueue" onclick="resetQueue()">↺ Сброс</button>
-    <span id="launch-status"></span>
+    <button id="go" onclick="goNext()" disabled>ЗАПУСК — скопировать открытку и далее</button>
+    <button class="btn-outline" onclick="resetQueue()">Сброс</button>
+    <span id="launch-status" class="mono" style="font-size:12px;color:#b794b2;"></span>
   </div>
 </div>
 
 <script>
-  const BODIES_POOL_30 = [
-    "До конца года остаются считаные дни — делимся подборкой новогодних плейлистов и сценариев для дома с Алисой Премиум.",
-    "Поздравляем с наступающим Новым годом и рассказываем, как удобно управлять подпиской и настройками в одном месте.",
-    "Подготовили зимнюю подборку треков, фильмов и сценариев к праздникам для подписчиков Алисы Премиум.",
-    "Напоминаем о возможностях вашей подписки на новогодние каникулы — плейлисты, сценарии и семейный доступ.",
-    "К праздникам собрали удобные сценарии для дома и новогодние подборки — посмотреть детали можно по ссылке.",
-    "В преддверии Нового года делимся идеями для вечера и актуальной информацией по вашей подписке.",
-    "С приближением праздников проверяем готовность к каникулам: музыка, таймеры и настройки подписки под рукой.",
-    "Новогодние каникулы уже близко — собрали полезные функции и подборки для комфортного отдыха дома.",
-    "Поздравляем с наступающими праздниками и напоминаем о текущих опциях вашей подписки.",
-    "К зимним выходным обновили подборки и сценарии — загляните, чтобы настроить всё под себя.",
-    "Пока идёт подготовка к праздникам, удобно проверить статус подписки и доступные новогодние опции.",
-    "Делимся праздничным настроением и краткой сводкой по условиям подписки перед Новым годом.",
-    "Собрали всё для уютных зимних вечеров: от новогодних плейлистов до управления подпиской в пару кликов.",
-    "Наступающий год — хороший повод проверить настройки подписки и выбрать плейлист для каникул.",
-    "Подготовили краткую памятку по подписке к новогодним праздникам — подробности доступны по ссылке.",
-    "К праздникам доступны тематические подборки и быстрый переход к управлению подпиской.",
-    "Делимся зимними сценариями для дома и актуальными сведениями по вашей подписке.",
-    "В предновогодние дни собрали в одном месте информацию о подписке и праздничных возможностях.",
-    "Пусть подготовка к праздникам пройдёт легко — нужные настройки и подборки уже собраны по ссылке.",
-    "К завершению года напоминаем о преимуществах подписки и способах управления ими.",
-    "Собрали новогодние плейлисты и полезные настройки к каникулам — посмотреть можно в пару кликов.",
-    "Напоминаем об основных возможностях подписки на период новогодних праздников.",
-    "Перед праздниками удобно свериться с условиями подписки и подобрать музыку для зимних вечеров.",
-    "Делимся праздничными подборками и напоминанием о том, где посмотреть статус подписки.",
-    "К новогодним дням подготовили удобные сценарии и быстрый доступ к настройкам подписки.",
-    "Информация о вашей подписке и новогодних возможностях собрана на одной странице по ссылке.",
-    "В преддверии каникул напоминаем о текущих параметрах подписки и праздничных опциях.",
-    "Собрали всё необходимое для зимнего отдыха и управления подпиской в удобном формате.",
-    "Поздравляем с наступающим Новым годом — актуальные детали по подписке доступны по ссылке.",
-    "К праздникам подготовили краткий обзор возможностей подписки и ссылку для управления ими."
-  ];
-  const BULLETS_POOL_30 = [
-    "Персональный новогодний плейлист без рекламы и пауз",
-    "Умные сценарии для гирлянд, таймеры и праздничные сказки",
-    "Семейный доступ и приоритетная поддержка в праздники",
-    "Специальные новогодние бонусы при продлении до {tomorrow}",
-    "Быстрый доступ к управлению подпиской и настройками в одном месте",
-    "Просмотр статуса подписки и ближайших дат в пару кликов",
-    "Удобные зимние подборки музыки и фильмов для отдыха дома",
-    "Голосовые напоминания о важных делах и подготовке к праздникам",
-    "Понятные сценарии включения света и музыки по команде",
-    "Единый профиль для всей семьи с отдельными настройками",
-    "Регулярные обновления тематических плейлистов и подборок",
-    "Быстрое переключение между сценариями для будней и каникул",
-    "Удобная проверка условий продления без лишних переходов",
-    "Подборки треков для новогодней ночи и уютных вечеров",
-    "Настройка будильников и таймеров на время праздников",
-    "Простой контроль активных опций в личном кабинете",
-    "Рекомендации фильмов и сериалов на зимние выходные",
-    "Гибкое управление подпиской в удобное время",
-    "Праздничные аудиосказки и викторины для всей семьи",
-    "Быстрый переход к основным настройкам сервиса по ссылке",
-    "Актуальная информация о доступных возможностях подписки",
-    "Комфортное прослушивание без отвлекающих вставок",
-    "Удобное планирование домашних дел перед Новым годом",
-    "Поддержка нескольких устройств на одном аккаунте",
-    "Своевременные уведомления о статусе подписки",
-    "Готовые подборки для гостей и праздничных встреч",
-    "Простая настройка сценариев под привычный распорядок дня",
-    "Экономия времени за счёт быстрых действий в один клик",
-    "Приятные сезонные подборки на весь период каникул",
-    "Понятный обзор преимуществ и текущих параметров подписки"
-  ];
-
-  const STORAGE_KEY = 'conveyor_alice_single_theme_v1';
+  const STORAGE_KEY = 'conveyor_alice_plus_notice_v1';
   let parsedBatch = [];
   let currentBatchIndex = 0;
-  let flags = { glow: true, garland: true, sparkles: true, flakes: true, anim: true };
-  let activeBullets = [];
 
   function getDates() {
     const now = new Date();
@@ -387,11 +215,6 @@
     return { today, tomorrow };
   }
 
-  function getGreeting(fio) {
-    const parts = (fio || '').split(/\s+/).filter(Boolean);
-    return [parts[1], parts[2]].filter(Boolean).join(' ') || parts[0] || 'Друг';
-  }
-
   function normalizeLink(u) {
     const s = String(u || '').trim();
     if (!s) return '#';
@@ -399,136 +222,110 @@
   }
 
   function escapeHtml(s) {
-    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function substitute(str) {
     const { today, tomorrow } = getDates();
     const r = parsedBatch[currentBatchIndex];
-    const greeting = r ? getGreeting(r.fio) : 'Друг';
-    const fullFio = r ? r.fio : 'Имя Фамилия';
-    const link = normalizeLink(document.getElementById('link').value);
+    const fullFio = r ? r.fio.toUpperCase() : 'МИТЕЛЕВА ТАТЬЯНА ВИКТОРОВНА';
+    const price = document.getElementById('cardPrice').value || '1399 ₽ / мес.';
     return String(str || '')
-      .replace(/\{ФИО\}/g, greeting)
       .replace(/\{ФИО_ПОЛНОЕ\}/g, fullFio)
+      .replace(/\{ФИО\}/g, fullFio)
+      .replace(/\{ЦЕНА\}/g, price)
       .replace(/\{ДАТА\}/g, today)
-      .replace(/\{tomorrow\}/g, tomorrow)
-      .replace(/\{ССЫЛКА\}/g, link);
-  }
-
-  function getUnsubUrl() {
-    const mainUrl = normalizeLink(document.getElementById('link').value);
-    const rawUnsub = document.getElementById('unsubscribeLink').value.trim();
-    return rawUnsub ? normalizeLink(rawUnsub) : mainUrl;
-  }
-
-  function parsePool(id, maxLen = 30) {
-    return document.getElementById(id).value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, maxLen);
-  }
-
-  function updatePoolCounts() {
-    document.getElementById('bodiesCount').textContent = `${parsePool('bodiesPool', 30).length} / 30`;
-    document.getElementById('bulletsPoolCount').textContent = `${parsePool('bulletsPool', 30).length} / 30`;
-  }
-
-  function pickUniqueRandom(arr, count) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy.slice(0, Math.min(count, copy.length));
-  }
-
-  function renderBulletsEditor() {
-    const wrap = document.getElementById('activeBulletsList');
-    wrap.innerHTML = '';
-    activeBullets.forEach((val, i) => {
-      const row = document.createElement('div');
-      row.className = 'bullet-item';
-      const inp = document.createElement('input');
-      inp.type = 'text';
-      inp.value = val;
-      inp.oninput = () => { activeBullets[i] = inp.value; renderPreview(); };
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'btn-danger btn-sm';
-      del.textContent = '✕';
-      del.onclick = () => { activeBullets.splice(i, 1); renderBulletsEditor(); renderPreview(); };
-      row.appendChild(inp);
-      row.appendChild(del);
-      wrap.appendChild(row);
-    });
-  }
-
-  function addBullet() {
-    activeBullets.push('Новый пункт списка');
-    renderBulletsEditor();
-    renderPreview();
-  }
-
-  function toggleFlag(key, btn) {
-    flags[key] = !flags[key];
-    btn.classList.toggle('active', flags[key]);
-    renderPreview();
+      .replace(/\{tomorrow\}/g, tomorrow);
   }
 
   function buildCardHtml() {
-    const title = escapeHtml(substitute(document.getElementById('cardTitle').value));
-    const bodyText = escapeHtml(substitute(document.getElementById('cardBodyText').value));
-    const ctaText = escapeHtml(substitute(document.getElementById('cardCtaText').value));
-    const footer = escapeHtml(substitute(document.getElementById('cardFooter').value));
-    const unsubText = escapeHtml(substitute(document.getElementById('unsubscribeText').value || 'Отписаться от рассылки'));
     const url = normalizeLink(document.getElementById('link').value);
-    const unsubUrl = getUnsubUrl();
-    const showUrl = document.getElementById('urlDisplayMode').value === 'show';
-    const isRtl = document.getElementById('dirMode').value === 'rtl';
-    const btnCol = document.getElementById('colBtn').value;
-    const borderCol = document.getElementById('colBorder').value;
-    const g1 = document.getElementById('colGradStart').value;
-    const g2 = document.getElementById('colGradEnd').value;
-    const bStyle = document.getElementById('borderStyle').value;
-    const radius = document.getElementById('borderRadius').value + 'px';
-    const borderCss = bStyle === 'none' ? 'border:none;' : `border:2px ${bStyle} ${borderCol};`;
-    const alignText = isRtl ? 'right' : 'left';
-    const garland = flags.garland
-      ? `<div style="text-align:center;font-size:15px;margin-bottom:8px;">🎄 &nbsp; ✨ &nbsp; ❄️ &nbsp; 🌟 &nbsp; ❄️ &nbsp; ✨ &nbsp; 🎄</div>`
-      : '';
-    const sparkles = flags.sparkles ? '✨ ' : '';
-    const flake = flags.flakes ? ' ❄' : '';
-    const ctaGlow = flags.glow ? `box-shadow:0 10px 26px ${btnCol}66;` : '';
-    const bulletsHtml = activeBullets
-      .map(b => b.trim()).filter(Boolean)
-      .map(b => `<tr><td width="22" valign="top" style="padding:5px 4px 5px 0;color:${btnCol};font-weight:bold;">✦</td><td valign="top" style="padding:5px 0;font-size:14px;line-height:1.45;color:#334155;text-align:${alignText};">${escapeHtml(substitute(b))}</td></tr>`)
-      .join('');
-    const visibleUrlBlock = (showUrl && url !== '#')
-      ? `<div style="margin-top:10px;text-align:center;font-size:12px;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:${btnCol};text-decoration:underline;">${url}</a></div>`
-      : '';
+    const price = escapeHtml(document.getElementById('cardPrice').value);
+    const badge = escapeHtml(substitute(document.getElementById('cardBadge').value));
+    const heroTitle = escapeHtml(substitute(document.getElementById('cardHeroTitle').value));
+    const greeting = escapeHtml(substitute(document.getElementById('cardGreeting').value));
+    const leadRaw = escapeHtml(substitute(document.getElementById('cardLead').value));
+    const lead = leadRaw.replace(
+      escapeHtml(price),
+      `<span style="color:#9333ea;font-weight:700;">${price}</span>`
+    );
+    const cta = escapeHtml(substitute(document.getElementById('cardCta').value));
+    const sectionTitle = escapeHtml(substitute(document.getElementById('cardSectionTitle').value));
+    const note = escapeHtml(substitute(document.getElementById('cardNote').value));
+    const footerLeft = escapeHtml(substitute(document.getElementById('cardFooterLeft').value));
+    const unsubText = escapeHtml(substitute(document.getElementById('cardUnsubText').value));
 
-    return `${garland}
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">
+    const items = [
+      {
+        icon: '💳',
+        bg: '#fee2e2',
+        color: '#ef4444',
+        title: escapeHtml(substitute(document.getElementById('item1Title').value)),
+        text: escapeHtml(substitute(document.getElementById('item1Text').value))
+      },
+      {
+        icon: '🔔',
+        bg: '#f3e8ff',
+        color: '#9333ea',
+        title: escapeHtml(substitute(document.getElementById('item2Title').value)),
+        text: escapeHtml(substitute(document.getElementById('item2Text').value))
+      },
+      {
+        icon: '🧾',
+        bg: '#ffe4e6',
+        color: '#e11d48',
+        title: escapeHtml(substitute(document.getElementById('item3Title').value)),
+        text: escapeHtml(substitute(document.getElementById('item3Text').value))
+      }
+    ];
+
+    const itemsHtml = items.map(it => `
+      <tr>
+        <td style="padding:0 0 18px 0;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+            <tr>
+              <td width="44" valign="top" style="width:44px;padding-top:2px;">
+                <div style="width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;background:${it.bg};color:${it.color};font-size:15px;">${it.icon}</div>
+              </td>
+              <td valign="top">
+                <div style="font-size:15px;font-weight:700;color:#111827;margin-bottom:4px;">${it.title}</div>
+                <div style="font-size:13.5px;line-height:1.5;color:#6b7280;">${it.text}</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    `).join('');
+
+    return `
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f5f5f7;padding:24px 12px;font-family:Inter,Arial,Helvetica,sans-serif;">
   <tr>
     <td align="center">
-      <table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;background:#ffffff;${borderCss}border-radius:${radius};overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
+      <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(17,24,39,0.08);">
         <tr>
-          <td align="center" style="background:linear-gradient(135deg,${g1},${btnCol},${g2});padding:24px 22px 18px 22px;color:#ffffff;">
-            <div style="display:inline-block;background:rgba(255,255,255,0.22);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;">${escapeHtml(sparkles + substitute(document.getElementById('cardBadge').value) + flake)}</div>
-            <h2 style="margin:0;font-size:22px;line-height:1.3;font-weight:800;">${title}</h2>
+          <td style="background:linear-gradient(90deg,#9333ea 0%,#d946ef 48%,#f43f5e 100%);padding:26px 32px;color:#ffffff;">
+            <div style="display:inline-block;background:rgba(255,255,255,0.22);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;">${badge}</div>
+            <div style="font-size:28px;line-height:1.2;font-weight:800;margin-bottom:8px;">${heroTitle}</div>
+            <div style="font-size:18px;font-weight:600;color:rgba(255,255,255,0.95);">${price}</div>
           </td>
         </tr>
         <tr>
-          <td style="padding:22px;color:#1e293b;text-align:${alignText};">
-            <p style="margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#334155;">${bodyText}</p>
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:18px;">${bulletsHtml}</table>
-            <div style="text-align:center;">
-              <a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:${btnCol};color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;padding:13px 28px;border-radius:999px;${ctaGlow}">${ctaText}</a>
+          <td style="padding:32px 32px 24px 32px;color:#1f2937;">
+            <div style="font-size:16px;font-weight:700;color:#111827;margin-bottom:10px;">${greeting}</div>
+            <div style="font-size:14.5px;line-height:1.6;color:#4b5563;margin-bottom:24px;">${lead}</div>
+            <div style="margin-bottom:30px;">
+              <a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:linear-gradient(90deg,#8b5cf6 0%,#ec4899 55%,#f43f5e 100%);color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 26px;border-radius:10px;box-shadow:0 8px 20px rgba(236,72,153,0.28);">${cta}</a>
             </div>
-            ${visibleUrlBlock}
+            <div style="font-size:16px;font-weight:700;color:#111827;padding-bottom:10px;border-bottom:1px solid #e5e7eb;margin-bottom:18px;">${sectionTitle}</div>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${itemsHtml}</table>
           </td>
         </tr>
         <tr>
-          <td align="center" style="background:#fdf2f8;border-top:1px solid #fbcfe8;padding:13px 18px;font-size:12px;color:#831843;">
-            ${footer} · <a href="${unsubUrl}" target="_blank" rel="noopener noreferrer" style="color:#e11d48;font-weight:700;text-decoration:underline;">${unsubText}</a>
+          <td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:18px 32px;font-size:12px;line-height:1.55;color:#6b7280;">
+            <div style="margin-bottom:6px;">${note}</div>
+            <div>${footerLeft} <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#e11d48;font-weight:700;text-decoration:underline;">${unsubText}</a></div>
           </td>
         </tr>
       </table>
@@ -537,34 +334,12 @@
 </table>`.trim();
   }
 
-  function buildPlainText() {
-    const subject = substitute(document.getElementById('cardSubject').value);
-    const badge = substitute(document.getElementById('cardBadge').value);
-    const title = substitute(document.getElementById('cardTitle').value);
-    const body = substitute(document.getElementById('cardBodyText').value);
-    const bullets = activeBullets.map(b => b.trim()).filter(Boolean).map(b => `• ${substitute(b)}`).join('\n');
-    const cta = substitute(document.getElementById('cardCtaText').value);
-    const url = normalizeLink(document.getElementById('link').value);
-    const footer = substitute(document.getElementById('cardFooter').value);
-    const unsubText = substitute(document.getElementById('unsubscribeText').value || 'Отписаться от рассылки');
-    const unsubUrl = getUnsubUrl();
-    return [
-      `Тема: ${subject}`,
-      `[${badge}] ${title}`,
-      body,
-      bullets,
-      `${cta}: ${url}`,
-      `${footer} — ${unsubText}: ${unsubUrl}`
-    ].filter(Boolean).join('\n\n');
-  }
-
   function renderPreview() {
-    document.getElementById('radiusLabel').textContent = document.getElementById('borderRadius').value + 'px';
     const html = buildCardHtml();
     document.getElementById('code').value = html;
-    document.getElementById('preview').srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:16px;background:#f5f5f7;">${html}</body></html>`;
+    document.getElementById('preview').srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f5f5f7;">${html}</body></html>`;
     const r = parsedBatch[currentBatchIndex];
-    document.getElementById('prevToBadge').textContent = r ? getGreeting(r.fio) : 'Гость';
+    document.getElementById('prevToBadge').textContent = r ? r.fio.toUpperCase() : 'МИТЕЛЕВА ТАТЬЯНА ВИКТОРОВНА';
   }
 
   async function copyToClipboard(text) {
@@ -576,24 +351,24 @@
     }
   }
 
-  async function copyFullText() {
-    const html = buildCardHtml();
-    const plain = buildPlainText();
+  async function copyHtml(html) {
     try {
       if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
         await navigator.clipboard.write([
           new ClipboardItem({
             'text/html': new Blob([html], { type: 'text/html' }),
-            'text/plain': new Blob([plain], { type: 'text/plain' })
+            'text/plain': new Blob([html], { type: 'text/plain' })
           })
         ]);
-      } else {
-        await copyToClipboard(plain);
+        return;
       }
-    } catch {
-      await copyToClipboard(plain);
-    }
-    showStatus('Текст открытки скопирован полностью (HTML + текст).', 'ok');
+    } catch {}
+    await copyToClipboard(html);
+  }
+
+  async function copyCardVisual() {
+    await copyHtml(buildCardHtml());
+    showStatus('Открытка скопирована для вставки в почту.', 'ok');
   }
 
   function copySubject() {
@@ -615,7 +390,7 @@
   }
 
   function loadSample() {
-    document.getElementById('input').value = `Тимофеева Людмила Николаевна 09.08.1946 15235979\n├ L-timofeeva1946@yandex.ru\n└ +79108620769`;
+    document.getElementById('input').value = `Мителева Татьяна Викторовна 16.04.1949 15116842\n├ miteleva@example.ru\n└ +79164571903`;
     parseBatch();
   }
 
@@ -639,10 +414,10 @@
     if (!parsedBatch.length) return;
     const it = parsedBatch[currentBatchIndex];
     document.getElementById('batch-counter').textContent = `${currentBatchIndex + 1} из ${parsedBatch.length}`;
-    document.getElementById('batch-name-text').textContent = `${it.fio} ${it.date}`;
+    document.getElementById('batch-name-text').textContent = `${it.fio} · ${it.date}`;
     document.getElementById('batch-phone').textContent = it.phones.join(', ') || '—';
     document.getElementById('batch-email-selector').innerHTML = it.emails.map((em, i) => `
-      <label class="email-radio-label">
+      <label style="display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:12px;">
         <input type="radio" name="email_choice" ${i === 0 ? 'checked' : ''} onchange="parsedBatch[currentBatchIndex].selectedEmail='${escapeHtml(em)}'">
         <span>${escapeHtml(em)}</span>
       </label>
@@ -661,19 +436,11 @@
     showStatus('Почта скопирована: ' + em, 'ok');
   }
 
-  async function pasteLink() {
-    try {
-      const t = await navigator.clipboard.readText();
-      document.getElementById('link').value = t.trim();
-      renderPreview();
-    } catch {}
-  }
-
   async function goNext() {
     if (!parsedBatch.length || currentBatchIndex >= parsedBatch.length) return;
     const r = parsedBatch[currentBatchIndex];
-    await copyFullText();
-    document.getElementById('launch-status').textContent = 'скопировано: ' + r.fio.split(' ')[0];
+    await copyHtml(buildCardHtml());
+    document.getElementById('launch-status').textContent = 'скопировано: ' + r.fio;
     currentBatchIndex++;
     if (currentBatchIndex >= parsedBatch.length) {
       document.getElementById('go').disabled = true;
@@ -710,14 +477,14 @@
     const blob = new Blob([buildCardHtml()], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'otkrytka-alice.html';
+    a.download = 'otkrytka-plus.html';
     a.click();
   }
 
   function collectState() {
-    const ids = ['input','link','unsubscribeLink','cardSubject','cardBadge','cardCtaText','cardTitle','cardBodyText','cardFooter','unsubscribeText','bodiesPool','bulletsPool','colBtn','colBorder','colGradStart','colGradEnd','borderStyle','borderRadius','urlDisplayMode','dirMode'];
+    const ids = ['input','link','cardSubject','cardBadge','cardPrice','cardHeroTitle','cardGreeting','cardLead','cardCta','cardSectionTitle','item1Title','item1Text','item2Title','item2Text','item3Title','item3Text','cardNote','cardFooterLeft','cardUnsubText'];
     const fields = Object.fromEntries(ids.map(id => [id, document.getElementById(id).value]));
-    return { fields, parsedBatch, currentBatchIndex, activeBullets: [...activeBullets], flags: { ...flags } };
+    return { fields, parsedBatch, currentBatchIndex };
   }
 
   function saveAllPageData(notify = true) {
@@ -729,31 +496,18 @@
     const blob = new Blob([JSON.stringify(collectState(), null, 2)], { type: 'application/json;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `conveyor-alice-backup-${getDates().today.replace(/\./g, '-')}.json`;
+    a.download = `conveyor-plus-${getDates().today.replace(/\./g, '-')}.json`;
     a.click();
-  }
-
-  function resetSavedData() {
-    localStorage.removeItem(STORAGE_KEY);
-    document.getElementById('bodiesPool').value = BODIES_POOL_30.join('\n');
-    document.getElementById('bulletsPool').value = BULLETS_POOL_30.join('\n');
-    document.getElementById('cardBodyText').value = BODIES_POOL_30[0];
-    activeBullets = pickUniqueRandom(BULLETS_POOL_30, 4);
-    updatePoolCounts();
-    renderBulletsEditor();
-    renderPreview();
   }
 
   function loadState() {
     try {
       const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (!st) return false;
+      if (!st) return;
       if (st.fields) Object.entries(st.fields).forEach(([id, val]) => {
         const el = document.getElementById(id);
         if (el && typeof val === 'string') el.value = val;
       });
-      if (Array.isArray(st.activeBullets) && st.activeBullets.length) activeBullets = st.activeBullets.slice();
-      if (st.flags && typeof st.flags === 'object') flags = { ...flags, ...st.flags };
       if (Array.isArray(st.parsedBatch) && st.parsedBatch.length) {
         parsedBatch = st.parsedBatch;
         currentBatchIndex = Math.min(st.currentBatchIndex || 0, parsedBatch.length - 1);
@@ -761,8 +515,7 @@
         document.getElementById('go').disabled = false;
         updateBatchUI();
       }
-      return true;
-    } catch { return false; }
+    } catch {}
   }
 
   function showStatus(msg, type = 'ok') {
@@ -772,14 +525,7 @@
   }
 
   document.getElementById('mskBadge').textContent = 'Дата: ' + getDates().today;
-  document.getElementById('bodiesPool').value = BODIES_POOL_30.join('\n');
-  document.getElementById('bulletsPool').value = BULLETS_POOL_30.join('\n');
-  const restored = loadState();
-  if (!document.getElementById('cardBodyText').value.trim()) document.getElementById('cardBodyText').value = BODIES_POOL_30[0];
-  if (!activeBullets.length) activeBullets = pickUniqueRandom(BULLETS_POOL_30, 4);
-  if (restored) showStatus('Данные восстановлены.', 'ok');
-  updatePoolCounts();
-  renderBulletsEditor();
+  loadState();
   renderPreview();
 </script>
 </body>
