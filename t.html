@@ -96,6 +96,7 @@
       <div class="buttons-row">
         <button class="btn-purple" style="flex:1;" onclick="copySubject()">Копировать тему</button>
         <button class="btn-primary" style="flex:1;" onclick="copyBatchEmail()">Копировать почту</button>
+        <button class="btn-outline" style="flex:1;color:#fff;border-color:rgba(236,72,153,0.45);" onclick="copyBatchAllEmail()">📄 Копировать всё</button>
         <button class="btn-green" style="flex:1;" onclick="copyCardVisual()">Копировать открытку</button>
       </div>
     </div>
@@ -416,12 +417,23 @@
     document.getElementById('batch-counter').textContent = `${currentBatchIndex + 1} из ${parsedBatch.length}`;
     document.getElementById('batch-name-text').textContent = `${it.fio} · ${it.date}`;
     document.getElementById('batch-phone').textContent = it.phones.join(', ') || '—';
-    document.getElementById('batch-email-selector').innerHTML = it.emails.map((em, i) => `
-      <label style="display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:12px;">
-        <input type="radio" name="email_choice" ${i === 0 ? 'checked' : ''} onchange="parsedBatch[currentBatchIndex].selectedEmail='${escapeHtml(em)}'">
+
+    const selector = document.getElementById('batch-email-selector');
+    selector.innerHTML = it.emails.map((em, i) => `
+      <label style="display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:12px;cursor:pointer;">
+        <input type="radio" name="email_choice" data-email-index="${i}" ${i === 0 ? 'checked' : ''}>
         <span>${escapeHtml(em)}</span>
       </label>
     `).join('');
+    selector.querySelectorAll('input[name="email_choice"]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const idx = Number(inp.dataset.emailIndex);
+        if (parsedBatch[currentBatchIndex]) {
+          parsedBatch[currentBatchIndex].selectedEmail = parsedBatch[currentBatchIndex].emails[idx];
+        }
+      });
+    });
+
     it.selectedEmail = it.emails[0];
     document.getElementById('btn-prev').disabled = currentBatchIndex === 0;
     document.getElementById('btn-next').disabled = currentBatchIndex === parsedBatch.length - 1;
@@ -429,11 +441,24 @@
 
   function prevBatchItem() { if (currentBatchIndex > 0) { currentBatchIndex--; updateBatchUI(); renderPreview(); } }
   function nextBatchItem() { if (currentBatchIndex < parsedBatch.length - 1) { currentBatchIndex++; updateBatchUI(); renderPreview(); } }
+
   async function copyBatchEmail() {
     if (!parsedBatch.length) return;
     const em = parsedBatch[currentBatchIndex].selectedEmail || parsedBatch[currentBatchIndex].emails[0];
     await copyToClipboard(em);
     showStatus('Почта скопирована: ' + em, 'ok');
+  }
+
+  async function copyBatchAllEmail() {
+    if (!parsedBatch.length) return;
+    const it = parsedBatch[currentBatchIndex];
+    const email = it.selectedEmail || (it.emails && it.emails[0]);
+    let finalRaw = it.raw || `${it.fio} ${it.date}\n├ ${email}\n└ ${(it.phones || []).join(', ')}`;
+    if (email && it.emails && it.emails.length > 1) {
+      finalRaw = finalRaw.replace(it.emails[0], email);
+    }
+    await copyToClipboard(finalRaw);
+    showStatus(`Скопирована вся карточка: ${it.fio}`, 'ok');
   }
 
   async function goNext() {
